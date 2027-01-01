@@ -19,20 +19,21 @@ const EFF={
  part:['整備の部品代',(k,l)=>DEFS[k].part*lvF(l),v=>'-'+p1(v),()=>'-'+p1(partAll())],
  svc:['車検・修理の依頼',(k,l)=>DEFS[k].svc*lvF(l),v=>'+'+p1(v),()=>'+'+p1(sumDef('svc')+mgAct('svc'))],
  buyd:['仕入れ担当の能力',(k,l)=>4*lvF(l),v=>'+'+n1(v),()=>'+'+n1(buyEq()+spotSum('buy'))],
+ pnt:['塗装の速さ',(k,l)=>1+lvF(l),v=>n1(v)+'倍',()=>n1(paintMul())+'倍'],
  rest:['スタッフの回復',(k,l)=>(k==='sofa'?.5:DEFS[k].rest)*lvF(l),v=>'+'+p1(v),()=>p1(restAll())],
  a:['魅力',(k,l)=>(DEFS[k].a||0)*lvF(l)+(isSt(k)?(l-1)*3:0),v=>'+'+n1(v),null],
  use:['お客さんの気分',(k,l)=>DEFS[k].use*lvF(l),v=>'+'+n1(v),null],
  fam:['家族連れはさらに',(k,l)=>14*lvF(l),v=>'+'+n1(v),null],
  fan:['1回使うごとの人気',(k,l)=>lvF(l),v=>'+'+n1(v)+'人',null],
  fee:['利用料（1回）',(k,l)=>feeOf(DEFS[k],l),v=>v<100?n1(v)+'万円':yen(v),null]};
-const effK=k=>{const D=DEFS[k];return Object.keys(EFF).filter(e=>e==='buyd'?k==='buydesk':e==='rest'?D.rest||k==='sofa':e==='fam'?k==='kids':e==='fan'?k==='toilet':e==='a'?D.a||isSt(k):D[e])};
+const effK=k=>{const D=DEFS[k];return Object.keys(EFF).filter(e=>e==='buyd'?k==='buydesk':e==='pnt'?k==='paint':e==='rest'?D.rest||k==='sofa':e==='fam'?k==='kids':e==='fan'?k==='toilet':e==='a'?D.a||isSt(k):D[e])};
 const ownK=k=>S.obj.filter(o=>o.k===k);
 // 改良の費用
 const upL=(k,l)=>Math.round(Math.max(30,DEFS[k].c)*.35*Math.pow(l,1.1)),upC=o=>upL(o.k,o.lv||1);
 function effTable(k,l){const mx=l>=5;return`<table class="ef"><tr><td>効果</td><td>いま</td>${mx?'':'<td>改良後</td>'}</tr>${effK(k).map(e=>{const[n,f,t]=EFF[e];return`<tr><td>${n}</td><td><b>${t(f(k,l))}</b></td>${mx?'':`<td style="color:#1f7a3a">${t(f(k,l+1))}</td>`}</tr>`}).join('')}</table>`}
 const shopTot=k=>{const q=effK(k).filter(e=>EFF[e][3]);return q.length?`<p class="nt">${q.map(e=>`店全体の${EFF[e][0].replace('この場所の','')}：<b>${EFF[e][3]()}</b>`).join('<br>')}</p>`:''};
 // 同じ種類の合計（一覧用）
-const kindTot=k=>{const os=ownK(k);return effK(k).filter(e=>!['bay','use','fee','fam','fan','rest'].includes(e)||(e==='rest'&&k!=='sofa')).slice(0,2).map(e=>{const[n,f,t]=EFF[e];return e==='a'&&effK(k).length>1?'':`${n} 合計${t(os.reduce((a,o)=>a+f(k,o.lv||1),0))}`}).filter(Boolean).join('・')};
+const kindTot=k=>{const os=ownK(k);return effK(k).filter(e=>!['bay','pnt','use','fee','fam','fan','rest'].includes(e)||(e==='rest'&&k!=='sofa')).slice(0,2).map(e=>{const[n,f,t]=EFF[e];return e==='a'&&effK(k).length>1?'':`${n} 合計${t(os.reduce((a,o)=>a+f(k,o.lv||1),0))}`}).filter(Boolean).join('・')};
 const upUI=o=>{const l=o.lv||1,n=ownK(o.k).length;return`<div class="ad"><span class="tg g">Lv${l}</span>${l>=5?'<span class="tg p">最大レベル</span>':btn(`改良する ${yen(upC(o))}`,()=>buyAs('inv',upC(o),()=>{o.lv=l+1;layout();sfx('lv');const[x,y]=mid(o);popAt(x,y,34,'star','Lv'+o.lv+'！','#ffe14a');redraw()}),'sm')}${n>1?btn(`まとめて改良（${n}個）`,()=>upAll(o.k),'y sm'):''}</div>${effTable(o.k,l)}${shopTot(o.k)}`};
 // まとめて改良：レベルの低いものから順に、目標のレベルまで
 function upPlan(k,to){const a=ownK(k).map(o=>({o,l:o.lv||1})),st=[];for(;;){const q=a.filter(x=>x.l<to).sort((x,y)=>x.l-y.l)[0];if(!q)break;st.push([q.o,upL(k,q.l)]);q.l++}return st}
