@@ -11,7 +11,8 @@ Object.assign(CONS,{
 for(const m of[{n:'ハコマル',b:'tall',v:110,s:[2,2,5,2]},{n:'ノビノビ',b:'tall',v:180,s:[3,3,6,3],a:1},{n:'ドカント',b:'pickup',v:420,s:[7,4,4,6],a:2},{n:'ツバメ',b:'compact',v:560,s:[9,6,3,4],a:3},{n:'マウンテ',b:'pickup',v:980,s:[11,7,6,8],a:4},
  {n:'シラカバ',b:'wagon',v:1900,s:[11,10,15,8],a:5},{n:'ユキオー',b:'suv',v:3400,s:[20,12,16,12],a:6},{n:'フブキ',b:'sports',v:4200,s:[26,16,6,14],a:6},{n:'シネマ',b:'classic',v:6000,s:[10,30,12,24],a:7},{n:'ロングラン',b:'limo',v:7500,s:[12,22,34,20],a:7},
  {n:'オアシス',b:'camper',v:10000,s:[14,18,42,26],a:8},{n:'スルタン',b:'super',v:16000,s:[46,40,12,40],a:8,c:['#e8c050','#f4f4f0','#1e5a3a']},{n:'ギンガ',b:'open',v:24000,s:[44,54,22,50],a:9,c:['#3a3a8a','#aab2c2','#7a4ac0']},{n:'コメット',b:'super',v:36000,s:[70,58,20,60],a:9,c:['#aab2c2','#3ab4d8','#f4f4f0']},
- {n:'にもつん',b:'tall',v:97,s:[2,1,4,3],c:['#f4f4f0','#c8ccd4','#7ec0e8']},{n:'エコリス',b:'compact',v:228,s:[4,4,6,3],a:2},{n:'ダンラン',b:'van',v:496,s:[5,5,11,4],a:3,c:['#f4f4f0','#2a2c38','#8a94a8','#6a3a4a']},{n:'ヤマネコ',b:'ksuv',v:155,s:[5,5,3,5],a:2,c:['#4a7a4a','#e8e4d0','#d8a030','#3a6ab0','#e0542e']}])MODELS.push(m);
+ {n:'にもつん',b:'kvan',v:97,s:[2,1,4,3],c:['#f4f4f0','#c8ccd4','#7ec0e8']},{n:'エコリス',b:'compact',v:228,s:[4,4,6,3],a:2},{n:'ダンラン',b:'van',v:496,s:[5,5,11,4],a:3,c:['#f4f4f0','#2a2c38','#8a94a8','#6a3a4a']},{n:'ヤマネコ',b:'ksuv',v:155,s:[5,5,3,5],a:2,c:['#4a7a4a','#e8e4d0','#d8a030','#3a6ab0','#e0542e']},
+ {n:'ラムネ',b:'kretro',v:131,s:[2,5,4,4],a:1,c:['#9ad8d0','#f0e6c8','#f4b0b8','#a8c8e8','#c84a3a']},{n:'ミツバチ',b:'kopen',v:200,s:[5,6,2,5],a:2,c:['#f4c430','#e23a2e','#f4f4f0','#2a6ab8','#4aa06a']},{n:'ピリカ',b:'kev',v:196,s:[4,5,4,8],a:3,c:['#8ae0c8','#f4f4f0','#f08a5a','#b8a0e8','#7ec0f0']},{n:'やどかり',b:'kcamp',v:374,s:[2,3,8,7],a:4,c:['#f4f0e0','#e8d8b0','#b8d0c0','#a8c0d8']}])MODELS.push(m);
 CUST.push(
  {k:'wife',n:'主婦さん',l:L_('bob','#6a4a30','#5ab0a0',{skirt:1,bot:'#a86a4a'}),b:['tall','kei','van'],c:['cute','fam','sweet'],m:380,a:1},
  {k:'carp',n:'大工さん',l:L_('cap','#2a2028','#f0f0ea',{acc:'#3a5aa0',bot:'#3a4a7a',beard:1}),b:['pickup','truck'],c:['out','wood','resc'],m:900,a:3},
@@ -80,9 +81,11 @@ const CHAP=['町の小さな中古車屋','評判の店','名店への道','全�
   G('レベル5以上のお客さんを10種類にする',()=>[lv5(),10],{rp:800},'好みに合う車をそろえて、注文にもこたえよう。'),G('「砂漠の王国」に進出する',()=>[+(S.area>=8),1],{f:6000,rank:9},'王子さまは黄金の車がお好き。'),G('車を累計5000台売る',()=>[S.cnt.sold,5000],{m:500000},'実用車の追加注文も台数に入るよ。まだまだ売るよ！'),G('カーショーで8回優勝する',()=>[S.cnt.win||0,8],{rp:1000},'最高のカスタムカーで連覇をねらおう。'),G('人気を5万人にする',()=>[S.fans,50000],{rank:10},'世界中に名前が知れわたるころ…。'),G('「宇宙基地」に進出する',()=>[+(S.area>=9),1],{rp:1500},'ついに宇宙へ！？'),G('お金を100億円ためる',()=>[Math.floor(S.money/10000),100],{f:20000},'伝説の社長の仲間入り！')];
  N.splice(36,0,{...o[15],t:'国内ランキングで1位になる',p:()=>[+((S.lg||0)>=4),1],h:'「メニュー」→「ランキング」で順位が見られるよ。1位になるたびに、地域→県内→地方→国内→世界と舞台が大きくなる！',r:{m:3000000}});if(N.length!==40)console.log('goals',N.length);GOALS.splice(0,GOALS.length,...N)}
 
+MODELS[14].b='khigh';MODELS[14].c=['#b8a0d8','#f4f4f0','#e88aa8','#5a8ad0','#3a3c4a'];
 // 軽SUVの相性はSUVと同じ
-for(const k in CONS){const c=CONS[k];if(c.c.length<BK.length)c.c+=c.c[BK.indexOf('suv')]}
-for(const c of CUST)if(['stu','camp','surf','wife'].includes(c.k))c.b.push('ksuv');
+// （ほかの軽も、似た形の車の相性をもとにする）
+{const LIKE={ksuv:'suv',kvan:'truck',kretro:'classic',kopen:'open',kcamp:'camper',kev:'compact',khigh:'tall'};for(const k in CONS){const c=CONS[k];for(let i=c.c.length;i<BK.length;i++)c.c+=c.c[BK.indexOf(LIKE[BK[i]])]}
+ const P={ksuv:['stu','camp','surf','wife'],kvan:['farm','carp','merch','wife'],kretro:['ol','grand','mom','art'],kopen:['ol','surf','run','stu'],kcamp:['camp','grand','dir'],kev:['mom','stu','prof','alien','ol'],khigh:['wife','mom','dad','alien']};for(const b in P)for(const c of CUST)if(P[b].includes(c.k))c.b.push(b)}
 // 半期給与に合わせた相場
 {const F=[1.7,1.6,1.45,1.25,1.15];for(const m of MODELS)m.v=Math.round(m.v*(F[m.a||0]||1)/5)*5;for(const c of CUST)c.m=Math.round(c.m*(F[c.a||0]||1)/10)*10}
 
