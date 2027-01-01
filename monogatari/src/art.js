@@ -46,21 +46,21 @@ const BODY={
  kei:{n:'軽',L:1.9,W:1.04,cl:3,r:3.9,wh:[.37,1.53],belt:12.2,top:[[0,10],[.04,14.4],[.18,20.4],[.34,21.8],[1.04,21.8],[1.42,13.8],[1.83,11.8],[1.9,8]],ws:[1.07,1.44],rw:[.04,.19],win:[.2,1.35],pil:[.74],lz:9.4},
  compact:{n:'コンパクト',L:2.4,W:1.22,cl:3,r:4.6,wh:[.48,1.92],belt:12.6,top:[[0,12.5],[.05,19],[.24,22.6],[.5,23.4],[1.42,23.2],[1.96,14],[2.32,12],[2.4,8]],ws:[1.45,1.98],rw:[0,.17],win:[.24,1.86],pil:[.98],lz:9.8},
  sedan:{n:'セダン',L:2.75,W:1.24,cl:3,r:4.6,wh:[.52,2.2],belt:12.6,top:[[0,9],[.05,13],[.5,13.4],[.86,19.6],[1.05,20.8],[1.62,20.8],[2.07,13.4],[2.66,11.6],[2.75,8]],ws:[1.64,2.09],rw:[.5,.88],win:[.62,1.98],pil:[1.3],lz:9.6},
- van:{n:'ミニバン',L:2.72,W:1.32,cl:3,r:4.6,wh:[.5,2.18],belt:14.6,top:[[0,12],[.04,24],[.16,27],[1.96,27],[2.4,16.4],[2.64,13],[2.72,8]],ws:[1.99,2.42],rw:[0,.13],win:[.15,2.27],pil:[.82,1.52],lz:10.5},
+ van:{n:'ミニバン',L:2.72,W:1.32,cl:3,r:4.6,wh:[.5,2.18],belt:15.2,top:[[0,12],[.03,23.6],[.12,26],[1.94,26],[2.36,16.8],[2.62,13.4],[2.72,8]],ws:[1.99,2.38],rw:[0,.12],win:[.2,2.24],pil:[.8,1.5],lz:10.5,gt:22.8},
  suv:{n:'SUV',L:2.62,W:1.34,cl:5,r:5.6,wh:[.54,2.06],belt:16,top:[[0,13],[.04,21],[.2,25.5],[1.6,25.5],[1.98,17],[2.52,15.6],[2.62,10]],ws:[1.63,2.0],rw:[0,.18],win:[.2,1.88],pil:[.98],lz:12.5,rack:1,clad:1},
  sports:{n:'スポーツ',L:2.75,W:1.3,cl:2.3,r:4.7,wh:[.54,2.2],belt:11.4,top:[[0,10],[.05,12.4],[.5,13],[1.05,17.6],[1.5,17.6],[2.02,11.6],[2.6,9],[2.75,5.5]],ws:[1.52,2.04],rw:[.55,1.05],win:[.95,1.9],pil:[1.36],lz:7.4,wing:1},
  open:{n:'オープン',L:2.55,W:1.25,cl:2.6,r:4.6,wh:[.5,2.04],belt:12,top:[[0,9],[.06,12.4],[.7,13],[1.62,12.6],[1.64,18],[1.72,18],[1.92,12.6],[2.45,10.8],[2.55,7]],ws:[1.62,1.94],rw:[9,9],win:[9,9],pil:[],lz:8.6,cabin:[.78,1.6]},
  truck:{n:'軽トラ',L:1.96,W:1.04,cl:3,r:3.8,wh:[.38,1.6],belt:13.4,top:[[0,11],[1.17,11],[1.19,21.6],[1.26,23.4],[1.56,23.4],[1.8,14.4],[1.92,12.6],[1.96,8]],ws:[1.58,1.82],rw:[9,9],win:[1.27,1.74],pil:[],lz:10,bed:[.05,1.14,7],box:1},
  classic:{n:'クラシック',L:2.55,W:1.18,cl:3,r:4.7,wh:[.5,2.04],belt:13,top:[[0,7],[.1,11.5],[.45,13.4],[.7,19.6],[.9,21.4],[1.45,21.4],[1.74,14.4],[2.3,13.4],[2.5,10.5],[2.55,7]],ws:[1.47,1.76],rw:[.46,.72],win:[.62,1.66],pil:[1.14],lz:10,chrome:1,white:1},
  super:{n:'スーパーカー',L:2.8,W:1.38,cl:2,r:4.9,wh:[.58,2.22],belt:10,top:[[0,11],[.06,13],[.7,14],[1.2,16.4],[1.55,16.2],[2.15,10],[2.66,7],[2.8,4.5]],ws:[1.57,2.17],rw:[.66,1.12],win:[1.0,1.98],pil:[],lz:6.8,intake:1},
- camper:{n:'キャンパー',L:3.0,W:1.42,cl:3.4,r:4.8,wh:[.62,2.44],belt:14,top:[[0,12],[.03,30],[.12,32],[2.1,32],[2.3,27],[2.42,23],[2.66,14.4],[2.92,12],[3,8]],ws:[2.36,2.68],rw:[9,9],win:[.3,2.5],pil:[.95,1.15,1.95,2.15],lz:10,band:1},
+ camper:{n:'キャンパー',L:3.0,W:1.42,cl:3.4,r:4.8,wh:[.62,2.44],belt:16,top:[[0,12],[.03,29],[.12,31],[2.0,31],[2.2,27],[2.36,23.6],[2.66,15.4],[2.92,12.6],[3,8]],ws:[2.34,2.68],rw:[0,.1],win:[.5,2.5],pil:[],pan:[[1.3,1.86]],lz:10,band:1,gt:23},
  wagon:{n:'ワゴン',L:2.8,W:1.24,cl:3,r:4.6,wh:[.52,2.24],belt:12.8,top:[[0,11],[.05,14],[.24,20.6],[.45,21.6],[1.66,21.6],[2.1,13.6],[2.7,11.8],[2.8,8]],ws:[1.68,2.12],rw:[.05,.25],win:[.24,2.0],pil:[.82,1.38],lz:9.8,rack:1}};
 const lerpP=(t,x)=>{if(x<=t[0][0])return t[0][1];for(let k=1;k<t.length;k++)if(x<=t[k][0]){const a=t[k-1],b=t[k];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]||1)}return t[t.length-1][1]};
 const carCache={};
 // deco: {stripe,wing,rack,pat,pc,gold,low,lamp,roof}
 function carSpr(bt,col,rear,deco){const key=bt+col+(rear?1:0)+(deco?JSON.stringify(deco):'');if(carCache[key])return carCache[key];
  const d=BODY[bt],L=d.L,W=d.W,D=deco||{},lift=D.lift||0,low=D.low?1:0,cl=Math.max(1.4,d.cl+lift-low),dz=lift-low;
- const PLT=hx(d.n[0]==='軽'?'#ffd628':'#f8f8f0'),TP=d.box?.006:.0125,wing=d.wing||D.wing,Hm=36,ox=Math.ceil(W*HW)+3,oy=Hm+3,w=Math.ceil((L+W)*HW)+6,h=Math.ceil((L+W)*HH)+Hm+6;
+ const GT=d.gt?d.gt+dz:99,PLT=hx(d.n[0]==='軽'?'#ffd628':'#f8f8f0'),TP=d.box?.006:.0125,wing=d.wing||D.wing,Hm=36,ox=Math.ceil(W*HW)+3,oy=Hm+3,w=Math.ceil((L+W)*HW)+6,h=Math.ceil((L+W)*HH)+Hm+6;
  const topA=[];for(let k=0;k<=150;k++){const x=L*k/150;let s=0;for(const o of[-.05,-.025,0,.025,.05])s+=lerpP(d.top,Math.max(0,Math.min(L,x+o)));topA.push(s/5+dz)}
  const top=x=>{const f=Math.max(0,Math.min(1,x/L))*150,a=f|0;return a>=150?topA[150]:topA[a]+(topA[a+1]-topA[a])*(f-a)};
  const belt=d.belt+dz,wr=d.r;
@@ -103,7 +103,7 @@ function carSpr(bt,col,rear,deco){const key=bt+col+(rear?1:0)+(deco?JSON.stringi
    const inWS=X>d.ws[0]&&X<d.ws[1],inRW=X>d.rw[0]-.01&&X<d.rw[1];
    const hw2=W/2-Math.max(0,(z-belt))*TP;
    if(D.stripe&&A>.06&&A<.24&&!side)C=H(D.stripe);
-   if(d.band&&z>17&&z<20&&X<2.3)C=H(D.stripe||'#e8823a');
+   if(d.band&&z>belt-5&&z<belt-2.8&&X<L-.45)C=H(D.stripe||'#e8823a');
    if(pc&&side&&z>cl+3&&z<belt-1){const q=D.pat;let on=0;
      if(q==='flame')on=X>L*.35&&z<cl+3+(X/L)*9*(.5+.5*Math.abs(Math.sin(X*9)));
      else if(q==='dot')on=(Math.hypot(((X*TZ)%8)-4,((z+1)%7)-3.5)<2.1);
@@ -117,9 +117,9 @@ function carSpr(bt,col,rear,deco){const key=bt+col+(rear?1:0)+(deco?JSON.stringi
      if(on)C=q==='wood'&&(z|0)%3===0?hx(sh(D.pc,.7)):pc}
    if(pc&&D.pat==='flame'&&!side&&X>L*.72&&nz>.5&&((Y*9+9|0)%2))C=pc;
    if(D.roof&&z>belt+3&&nz>.5&&!inWS&&!inRW)C=H(D.roof);
-   if(z>belt+.5&&side&&X>d.win[0]&&X<d.win[1]&&z<zt-2.1&&!d.pil.some(p=>Math.abs(X-p)<.035)){mat=10;const s=((X*TZ*.8+(z-belt))/11)%1;C=d.priv&&X<d.priv?(s<.12?GL[2]:z>belt+6?GL[0]:GL[1]):s<.2?GL[4]:z>belt+5?GL[2]:GL[3]}
-   else if(inWS&&nx*(rear?-1:1)>.15&&z>belt-.6&&A<hw2-.07&&z<zt+.5){mat=10;const s=(Y*.9+X*.5+3)%1;C=s<.18?GL[4]:s<.3?GL[3]:GL[2];if(d.cabin)C=s<.3?GL[4]:GL[3]}
-   else if(inRW&&nx*(rear?-1:1)<-.1&&z>belt&&A<hw2-.08){mat=10;C=(Y+X+3)%1<.2?GL[3]:GL[1]}
+   if(z>belt+.5&&side&&X>d.win[0]&&X<d.win[1]&&z<zt-2.1&&z<GT&&!d.pil.some(p=>Math.abs(X-p)<(d.gt?.052:.035))&&!(d.pan&&d.pan.some(p=>X>p[0]&&X<p[1]))){mat=10;const s=((X*TZ*.8+(z-belt))/11)%1;C=d.priv&&X<d.priv?(s<.12?GL[2]:z>belt+6?GL[0]:GL[1]):s<.2?GL[4]:z>belt+5?GL[2]:GL[3]}
+   else if(inWS&&nx*(rear?-1:1)>.15&&z>belt-.6&&A<hw2-(d.gt?.1:.07)&&z<zt+.5&&z<GT+1.4){mat=10;const s=(Y*.9+X*.5+3)%1;C=s<.18?GL[4]:s<.3?GL[3]:GL[2];if(d.cabin)C=s<.3?GL[4]:GL[3]}
+   else if(inRW&&nx*(rear?-1:1)<-.1&&z>belt&&z<GT&&A<hw2-(d.gt?.13:.08)){mat=10;C=(Y+X+3)%1<.2?GL[3]:GL[1]}
    else if(d.cabin&&X>d.cabin[0]&&X<d.cabin[1]&&A<W/2-.1){C=X-d.cabin[0]<.34&&z>11?H('#c98a4a'):H('#3a2630');if(nz<.5&&z>10)C=H('#8a5428')}
    else if(d.bed&&X>d.bed[0]&&X<d.bed[1]&&A<W/2-.08)C=((X*12|0)%3)?H('#6b7080'):H('#565b6c');
    else if(X>L-.2&&end||X>L-.1){
