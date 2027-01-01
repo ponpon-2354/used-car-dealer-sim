@@ -24,7 +24,7 @@ const COL_=[L_('part','#3a2e2a','#3a5a8a',{out:'suit',tie:'#e8a030'}),L_('bob','
 function fltNew(){const n=wPick([1,2,3,4],k=>[0,.2,.25,.35,.2][k]),sd=models().filter(i=>MODELS[i].b==='sedan'),mi=pick(n===1?[0,27,...sd]:[0,27]),co=ri(0,COS.length-1);return{co,lk:ri(0,COL_.length-1),mi,col:pick(['白','グレー']),n,got:0,w:12,cond:60,mul:1.3,tot:0}}
 const fltCar=(f,c)=>!c.svc&&!c.cu&&c.mi===f.mi&&c.loc!=='pit';
 const fltOk=(f,c)=>fltCar(f,c)&&!viewed(c)&&!c.pt&&colN(c.col)===f.col&&c.cond>=f.cond-.01;
-const fltPay=(f,c)=>Math.round(value(c)*1.12*f.mul),fltBon=f=>Math.round(MODELS[f.mi].v*(.1+f.n*.08));
+const fltPay=(f,c)=>Math.round(value(c)*f.mul),fltBon=f=>Math.round(MODELS[f.mi].v*(.1+f.n*.08));
 const fltTxt=f=>`${f.col}の「${MODELS[f.mi].n}」を${f.n}台`;
 const fltNeed=()=>S.flt&&S.cars.filter(c=>fltCar(S.flt,c)).length<fltLeft();
 const fltLeft=()=>S.flt?S.flt.n-S.flt.got:0;
