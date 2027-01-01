@@ -118,7 +118,8 @@ function carSpr(bt,col,rear,deco){const key=bt+col+(rear?1:0)+(deco?JSON.stringi
      if(on)C=q==='wood'&&(z|0)%3===0?hx(sh(D.pc,.7)):pc}
    if(pc&&D.pat==='flame'&&!side&&X>L*.72&&nz>.5&&((Y*9+9|0)%2))C=pc;
    if(D.roof&&z>belt+3&&nz>.5&&!inWS&&!inRW)C=H(D.roof);
-   if(z>belt+.5&&side&&X>d.win[0]&&X<d.win[1]&&z<zt-2.1&&z<GT&&!d.pil.some(p=>Math.abs(X-p)<(d.gt?.052:.035))&&!(d.pan&&d.pan.some(p=>X>p[0]&&X<p[1]))){mat=10;const s=((X*TZ*.8+(z-belt))/11)%1;C=d.priv&&X<d.priv?(s<.12?GL[2]:z>belt+6?GL[0]:GL[1]):s<.2?GL[4]:z>belt+5?GL[2]:GL[3]}
+   if(d.sky&&X>d.sky[0]&&X<d.sky[1]&&nz>.6&&z>belt+4&&A<hw2-.13){mat=10;C=(X*2.2+Y*1.4+3)%1<.22?GL[3]:GL[1]}
+   else if(z>belt+.5&&side&&X>d.win[0]&&X<d.win[1]&&z<zt-2.1&&z<GT&&!d.pil.some(p=>Math.abs(X-p)<(d.gt?.052:.035))&&!(d.pan&&d.pan.some(p=>X>p[0]&&X<p[1]))){mat=10;const s=((X*TZ*.8+(z-belt))/11)%1;C=d.priv&&X<d.priv?(s<.12?GL[2]:z>belt+6?GL[0]:GL[1]):s<.2?GL[4]:z>belt+5?GL[2]:GL[3]}
    else if(inWS&&nx*(rear?-1:1)>.15&&z>belt-.6&&A<hw2-(d.gt?.1:.07)&&z<zt+.5&&z<GT+1.4){mat=10;const s=(Y*.9+X*.5+3)%1;C=s<.18?GL[4]:s<.3?GL[3]:GL[2];if(d.cabin)C=s<.3?GL[4]:GL[3]}
    else if(inRW&&nx*(rear?-1:1)<-.1&&z>belt&&z<GT&&A<hw2-(d.gt?.13:.08)){mat=10;C=(Y+X+3)%1<.2?GL[3]:GL[1]}
    else if(d.cabin&&X>d.cabin[0]&&X<d.cabin[1]&&A<W/2-.1){C=X-d.cabin[0]<.34&&z>11?H('#c98a4a'):H('#3a2630');if(nz<.5&&z>10)C=H('#8a5428')}
@@ -132,7 +133,7 @@ function carSpr(bt,col,rear,deco){const key=bt+col+(rear?1:0)+(deco?JSON.stringi
      else if(z<cl+1.8)C=DK}
    else if(X<.1){const fz=d.lz+dz+.8;if(A>W/2-.36&&z>fz-2&&z<fz+1.8){C=A>W/2-.2||z<fz?H('#f0362a'):H('#ffc23a');mat=11}else if(A<.18&&z<cl+5.4&&z>cl+2){C=PLT;mat=12}else if(z<cl+1.8)C=DK}
    else if(side){
-     if(z<cl+(d.clad?3:1.3))C=d.clad?H('#34323f'):DK;
+     if(z<cl+(d.clad?3:1.3)||(d.arch&&d.wh.some(q=>Math.hypot((X-q)*TZ,z-wr)<wr+3)))C=d.clad?H('#34323f'):DK;
      else if(d.chrome&&Math.abs(z-belt+2.4)<.6)C=H('#f2f4f8');
      else{const ds=[...d.pil,d.win[1]-.04,d.bed?1.5:9];if(d.trim&&Math.abs(z-cl-d.trim)<.66&&X<d.pil[0])C=H('#a8adba');for(const p of ds)if(Math.abs(X-p)<.028&&z<belt&&z>cl+1.5)C=T[0];
        for(const p of d.pil)if(X<p-.06&&X>p-.19&&Math.abs(z-belt+1.9)<.7)C=T[4];
