@@ -1,0 +1,5 @@
+/* iPhoneホーム画面用：ノッチ・ステータスバーを避ける */
+.bar1{height:calc(42px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
+.ovr{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+#ban{top:calc(9% + env(safe-area-inset-top))}
+#title{padding-top:calc(12vh + env(safe-area-inset-top))}
