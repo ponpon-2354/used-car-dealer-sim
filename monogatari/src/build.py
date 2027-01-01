@@ -12,6 +12,6 @@ meta = '''width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,vi
 old = 'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">'
 assert old in head
 head = head.replace(old, meta, 1).replace('</style>', rd('web.css') + '</style>', 1)
-js = ''.join(rd(n) for n in ['art.js','art2.js','data.js','data2.js','sim.js','fun.js','mgr.js','eq.js','render.js','ui.js'])
+js = ''.join(rd(n) for n in ['art.js','art2.js','data.js','data2.js','sim.js','fun.js','mgr.js','eq.js','dark.js','render.js','ui.js'])
 reg = "if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});\n"
 (S.parent / 'index.html').write_text(head + '{\n' + js + '}\n' + reg + '</script></body></html>\n', encoding='utf-8')
