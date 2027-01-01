@@ -53,7 +53,7 @@ const BODY={
  truck:{n:'軽トラ',L:1.96,W:1.04,cl:3,r:3.8,wh:[.38,1.6],belt:13.4,top:[[0,11],[1.17,11],[1.19,21.6],[1.26,23.4],[1.56,23.4],[1.8,14.4],[1.92,12.6],[1.96,8]],ws:[1.58,1.82],rw:[9,9],win:[1.27,1.74],pil:[],lz:10,bed:[.05,1.14,7],box:1},
  classic:{n:'クラシック',L:2.55,W:1.18,cl:3,r:4.7,wh:[.5,2.04],belt:13,top:[[0,7],[.1,11.5],[.45,13.4],[.7,19.6],[.9,21.4],[1.45,21.4],[1.74,14.4],[2.3,13.4],[2.5,10.5],[2.55,7]],ws:[1.47,1.76],rw:[.46,.72],win:[.62,1.66],pil:[1.14],lz:10,chrome:1,white:1},
  super:{n:'スーパーカー',L:2.8,W:1.38,cl:2,r:4.9,wh:[.58,2.22],belt:10,top:[[0,11],[.06,13],[.7,14],[1.2,16.4],[1.55,16.2],[2.15,10],[2.66,7],[2.8,4.5]],ws:[1.57,2.17],rw:[.66,1.12],win:[1.0,1.98],pil:[],lz:6.8,intake:1},
- camper:{n:'キャンパー',L:3.0,W:1.42,cl:3.4,r:4.8,wh:[.62,2.44],belt:16,top:[[0,12],[.03,29],[.12,31],[2.0,31],[2.2,27],[2.36,23.6],[2.66,15.4],[2.92,12.6],[3,8]],ws:[2.34,2.68],rw:[0,.1],win:[.5,2.5],pil:[],pan:[[1.3,1.86]],lz:10,band:1,gt:23},
+ camper:{n:'キャンパー',L:3.0,W:1.4,cl:3.4,r:4.7,wh:[.62,2.4],belt:14.2,top:[[0,12],[.02,24.6],[.1,26.2],[.9,28],[1.35,30.6],[1.7,31.8],[1.92,31.8],[1.95,22.6],[2.6,22.6],[2.86,14.8],[2.95,13.2],[3,8]],ws:[2.58,2.9],rw:[9,9],win:[.56,2.6],pil:[1.95],pan:[[1.34,2.06]],lz:9.6,box:1,gt:20.6,priv:1.5,trim:5.4,bunk:{x0:1.6,x1:2.84,z:22.6,up:1.2,top:[[1.6,31.8],[1.95,32],[2.3,31],[2.6,28.8],[2.78,26],[2.84,24]]}},
  wagon:{n:'ワゴン',L:2.8,W:1.24,cl:3,r:4.6,wh:[.52,2.24],belt:12.8,top:[[0,11],[.05,14],[.24,20.6],[.45,21.6],[1.66,21.6],[2.1,13.6],[2.7,11.8],[2.8,8]],ws:[1.68,2.12],rw:[.05,.25],win:[.24,2.0],pil:[.82,1.38],lz:9.8,rack:1}};
 const lerpP=(t,x)=>{if(x<=t[0][0])return t[0][1];for(let k=1;k<t.length;k++)if(x<=t[k][0]){const a=t[k-1],b=t[k];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]||1)}return t[t.length-1][1]};
 const carCache={};
@@ -69,6 +69,7 @@ function carSpr(bt,col,rear,deco){const key=bt+col+(rear?1:0)+(deco?JSON.stringi
   let f=Math.min(X,L-X);f=Math.min(Xs,L-Xs)*TZ;let hw=W/2;const q=Math.min(Xs,L-Xs);if(q<.3)hw*=1-(d.box?.06:.13)*(1-q/.3)**2;
   if(z>belt)hw-=(z-belt)*TP;else if(z<belt-5)hw-=(belt-5-z)*.004;
   f=Math.min(f,(hw-a)*TZ);let zt=top(Xs);zt-=(d.box?1.5:2.6)*Math.pow(Math.min(1,a/hw),d.box?8:5);f=Math.min(f,zt-z,z-cl);
+  if(d.bunk){const k=d.bunk,zu=k.z+(X-k.x0)*k.up+dz,e2=Math.pow(Math.min(1,a/(W/2)),4),xe=k.x1-e2*.16;f=Math.max(f,Math.min((X-k.x0)*TZ,(xe-X)*TZ,(W/2-Math.max(0,z-belt)*TP-a)*TZ,lerpP(k.top,X+e2*.1)+dz-2.4*e2-z,z-zu))}
   if(d.bed&&X>d.bed[0]&&X<d.bed[1]&&a<hw-.07)f=Math.min(f,d.bed[2]+dz-z);
   if(d.cabin&&X>d.cabin[0]&&X<d.cabin[1]&&a<hw-.1){const seat=(X-d.cabin[0]<.34&&a>.1&&a<.46)?15+dz:7+dz;f=Math.min(f,seat-z)}
   for(const wx of d.wh){const dx=(X-wx)*TZ,zz=z-wr;if(a>W/2-.36){const rr=Math.hypot(dx,zz);if(rr<wr+1.5&&z<top(Xs)-1.6)f=Math.min(f,rr-wr-1.5)}}
@@ -133,7 +134,7 @@ function carSpr(bt,col,rear,deco){const key=bt+col+(rear?1:0)+(deco?JSON.stringi
    else if(side){
      if(z<cl+(d.clad?3:1.3))C=d.clad?H('#34323f'):DK;
      else if(d.chrome&&Math.abs(z-belt+2.4)<.6)C=H('#f2f4f8');
-     else{const ds=[...d.pil,d.win[1]-.04,d.bed?1.5:9];for(const p of ds)if(Math.abs(X-p)<.028&&z<belt&&z>cl+1.5)C=T[0];
+     else{const ds=[...d.pil,d.win[1]-.04,d.bed?1.5:9];if(d.trim&&Math.abs(z-cl-d.trim)<.66&&X<d.pil[0])C=H('#a8adba');for(const p of ds)if(Math.abs(X-p)<.028&&z<belt&&z>cl+1.5)C=T[0];
        for(const p of d.pil)if(X<p-.06&&X>p-.19&&Math.abs(z-belt+1.9)<.7)C=T[4];
        if(d.rail&&X>.12&&X<d.rail&&Math.abs(z-belt+1.6)<.55)C=DK;
        if(d.intake&&X>.86&&X<1.12&&z>cl+3&&z<belt-1)C=H('#221c2c');
