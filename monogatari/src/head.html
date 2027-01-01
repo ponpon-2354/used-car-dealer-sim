@@ -21,7 +21,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focu
 #hMoney.neg{color:#d8301a}
 .bar2{display:flex;gap:5px;padding:5px 6px;flex-wrap:wrap}
 .chip{display:flex;align-items:center;gap:4px;background:#1d2f66e8;color:#fff;border:2px solid #fff;border-radius:8px;padding:0 8px 0 5px;height:28px;font-size:16px;white-space:nowrap}
-.chip.tr{background:#d8322ce8}#hDu{background:#6a2a9ae8}.chip.ad{background:#2f8a40e8}.stars{color:#ffe14a;padding-right:8px}
+.chip.tr{background:#d8322ce8}#hDu{background:#6a2a9ae8}.chip.ms{background:#8a4a10e8}.chip.ms.ok{background:#2f8a40e8}.chip.ad{background:#2f8a40e8}.stars{color:#ffe14a;padding-right:8px}
 #panel{margin:0 6px;max-width:430px}
 .dev{background:#fff8e4f2;border:3px solid var(--line);border-radius:8px;padding:5px 8px 7px}
 .dev .t{display:flex;justify-content:space-between;font-size:14px;color:#7a3a10}.pts{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:3px 0 5px}
@@ -77,7 +77,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td{padding:4px 3px;bord
 </style></head><body>
 <div id="stage"><canvas id="cv" aria-label="お店の様子"></canvas><canvas id="ov"></canvas></div>
 <div id="hud" hidden><div class="bar1"><span><b id="hDate"></b><span id="hWeek"><i></i></span></span><b id="hMoney"></b></div>
-<div class="bar2"><div class="chip stars" id="hStar"></div><div class="chip" id="hFan"></div><div class="chip" id="hRp"></div><div class="chip" id="hTru"></div><div class="chip" id="hPay" hidden></div><div class="chip tr" id="hDu" hidden></div><div class="chip tr" id="hTr" hidden></div><div class="chip ad" id="hAd" hidden></div></div><div id="panel"></div></div>
+<div class="bar2"><div class="chip stars" id="hStar"></div><div class="chip" id="hFan"></div><div class="chip" id="hRp"></div><div class="chip" id="hTru"></div><div class="chip" id="hPay" hidden></div><div class="chip ms" id="hMs"></div><div class="chip tr" id="hDu" hidden></div><div class="chip tr" id="hTr" hidden></div><div class="chip ad" id="hAd" hidden></div></div><div id="panel"></div></div>
 <div id="zoom" hidden><button id="zi" aria-label="拡大">＋</button><button id="zo" aria-label="縮小">−</button></div>
 <div id="foot" hidden><div id="toast" aria-live="polite"></div><button id="goal"></button><div class="ctl"><button class="bt" id="bSpd"></button><button class="bt" id="bSale"></button><button class="bt" id="bMenu">メニュー</button></div></div>
 <div id="menu"></div><div id="edit"></div><div id="wins"></div><div id="ban"></div>

@@ -91,6 +91,7 @@ function render(){const key=S.gw+season()+S.gd+'_'+S.sw;if(R.bgk!==key){R.bgk=ke
  if(ed){const[w,d]=fp2(ed.k,ed.f),bad=can(ed.k,ed.i,ed.j,ed.f,ed.id);for(let a=0;a<w;a++)for(let b=0;b<d;b++)fp(cx,[scr(ed.i+a,ed.j+b),scr(ed.i+a+1,ed.j+b),scr(ed.i+a+1,ed.j+b+1),scr(ed.i+a,ed.j+b+1)],bad?'rgba(255,60,60,.6)':'rgba(80,230,110,.6)');cx.globalAlpha=.8;drawObj({...ed,id:-1},1);cx.globalAlpha=1}
  // 飛び出すポイント
  for(const o of R.orb){if(o.t<0)continue;const p=scr(o.x,o.y,o.z+o.t*62),x=p.x+o.vx*o.t*40+Math.sin(o.t*7)*3;disc(cx,x,p.y,o.n>6?5:4,INK);disc(cx,x,p.y,o.n>6?4:3,o.k===4?'#8a6a9a':PC[o.k]);cx.fillStyle='#fff';cx.fillRect(Math.round(x)-1,Math.round(p.y)-2,2,1)}
+ for(const e of R.cs)if(e.cat&&!e.got){const p=scr(e.x,e.y);cx.drawImage(icon('star'),p.x-5,p.y-42-((R.t*3|0)%2)*2)}
  for(const e of R.cs)if(e.cl&&!e.done){const p=scr(e.x,e.y);cx.drawImage(icon('angry'),p.x-5,p.y-42-((R.t*4|0)%2))}
  for(const q of R.pop)if(q.icn){const p=scr(q.x,q.y,q.z+Math.min(10,q.t*26));cx.drawImage(icon(q.icn),p.x-5,p.y-5)}
  // 季節の粒
@@ -106,11 +107,11 @@ function overlay(){const z=R.z;ox.setTransform(1,0,0,1,0,0);ox.clearRect(0,0,ov.
  for(const[c,o,w,d]of tags){const p=scr(o.i+w/2,o.j+d/2),x=p.x+(o.f?-13:13),y=p.y+13;if(x<-30||x>BW+30)continue;
   const fx=c.loc==='fix';if(fx||c.cond<100){ox.fillStyle=INK;ox.fillRect(x-15,y+6,30,4);ox.fillStyle=c.cond>=80?'#5ad85a':c.cond>=45?'#ffc83a':'#ff5a4a';ox.fillRect(x-14,y+7,28*c.cond/100,2)}
   const t=fx?(c.svc?'車検中':'整備中'):price(c).toLocaleString()+'万円';T(t,x,y,9,'#fff','#fff',.55);T(t,x,y,9,fx?(c.svc?'#c8ffb0':'#a8f4ff'):'#ffe14a',fx?(c.svc?'#1a5a2a':'#1a4a8a'):'#9a2008',.24)}
- for(const q of R.pop)if(q.txt){const p=scr(q.x,q.y,q.z+Math.min(10,q.t*26));T(q.txt,p.x+(q.icn?8:0),p.y,10,q.col,INK,.36,q.icn?'left':'center')}
+ for(const q of R.pop)if(q.txt){const p=scr(q.x,q.y,q.z+Math.min(10,q.t*26));if(q.t2){ox.font='10px DotGothic16,sans-serif';const a=ox.measureText(q.txt).width+5,w=a+ox.measureText(q.t2).width,x=cl(p.x+8,3,Math.max(3,BW-w-4)),k=cl((q.t-.25)*6,0,1);T(q.txt,x,p.y,10,q.col,INK,.36,'left');if(k>0)T(q.t2,x+a,p.y-Math.sin(k*Math.PI)*5,10,'#8cff9a',INK,.36,'left');continue}T(q.txt,p.x+(q.icn?8:0),p.y,10,q.col,INK,.36,q.icn?'left':'center')}
  for(const o of R.orb)if(o.t>=0&&o.n>1){const p=scr(o.x,o.y,o.z+o.t*62);T(o.n,p.x+o.vx*o.t*40+Math.sin(o.t*7)*3,p.y+.5,7,'#fff',INK,.3)}
  const ppl=[...R.cs,...Object.values(R.st)];for(const e of ppl){const p=scr(e.x,e.y);if(e.bub){ox.font='9px DotGothic16,sans-serif';const w=ox.measureText(e.bub).width+10,bx=cl(p.x-w/2,2,BW-w-2),by=p.y-(e.cl&&!e.done?62:51),pt=(o,f)=>{ox.fillStyle=f;rr(bx-o,by-o,w+o*2,15+o*2,4+o);ox.fill();ox.beginPath();ox.moveTo(p.x-3.4-o,by+14);ox.lineTo(p.x,by+19+o*1.5);ox.lineTo(p.x+3.4+o,by+14);ox.fill()};ox.save();ox.translate(0,1.1);pt(1.1,'rgba(40,70,80,.45)');ox.restore();pt(1,'#8fa8a4');pt(0,'#ffffff');ox.fillStyle='#e6f2ee';rr(bx+1,by+10.5,w-2,3.6,2);ox.fill();T(e.bub,bx+w/2,by+7.9,9.5,'#2340c8','#2340c8',.05)}}
  for(const k in R.st){const r=R.st[k],p=scr(r.x,r.y);ox.fillStyle=INK;ox.fillRect(p.x-7,p.y+3,14,3);ox.fillStyle=r.s.en>35?'#5ae06a':'#ff7a3a';ox.fillRect(p.x-6.4,p.y+3.6,12.8*cl(r.s.en/r.s.enx,0,1),1.8)}}
 /* タップ判定 */
-function hitTest(x,y){for(const e of[...Object.values(R.st),...R.cs]){const p=scr(e.x,e.y);if(Math.abs(x-p.x)<9&&y>p.y-31&&y<p.y+4)return{e}}
+function hitTest(x,y){for(const e of R.cs)if(e.cat){const p=scr(e.x,e.y);if(Math.abs(x-p.x)<14&&y>p.y-36&&y<p.y+8)return{e}}for(const e of[...Object.values(R.st),...R.cs]){const p=scr(e.x,e.y);if(Math.abs(x-p.x)<9&&y>p.y-31&&y<p.y+4)return{e}}
  const wx=x+VX,wy=y+VY,i=Math.floor((wx/HW+wy/HH)/2),j=Math.floor((wy/HH-wx/HW)/2);for(const o of S.obj){const[w,d]=fp2(o.k,o.f);if(i>=o.i&&i<o.i+w&&j>=o.j&&j<o.j+d)return{o,i,j}}
  const i2=Math.floor((wx/HW+(wy+14)/HH)/2),j2=Math.floor(((wy+14)/HH-wx/HW)/2);for(const o of S.obj){const[w,d]=fp2(o.k,o.f);if(i2>=o.i&&i2<o.i+w&&j2>=o.j&&j2<o.j+d)return{o,i,j}}return{i,j}}
