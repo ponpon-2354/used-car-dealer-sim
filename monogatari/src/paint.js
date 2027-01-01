@@ -3,7 +3,7 @@ const WHT='#f4f4f0',BLK='#2e2e3a',GRY='#9aa0ae';
 const PAL=[['白',WHT],['黒',BLK],['グレー',GRY],['赤','#e0382f'],['青','#2f66d6'],['水色','#7ec0e8'],['黄','#f2c020'],['緑','#2f9a4a'],['オレンジ','#f08030'],['紫','#7a4ac0'],['ピンク','#f29ab8'],['ワイン','#6e1a2a'],['ベージュ','#dccba0'],['ミント','#8ad8c4'],['紺','#26386a'],['ブラウン','#7a4e34'],['カーキ','#787a50']];
 const colN=col=>{const q=hx(col),mx=Math.max(...q),mn=Math.min(...q),l=(mx+mn)/2;if(mx-mn<=32)return l>206?'白':l<88?'黒':'グレー';const[r,g,b]=q,d=mx-mn,L=l/255,sa=d/(255-Math.abs(mx+mn-255));let h=mx===r?((g-b)/d+6)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;
  if(h<26&&L>.6&&sa<.55)return'ピンク';if(h>=26&&h<72&&(L>.7&&sa<.72||L>.5&&sa<.5))return'ベージュ';if(h>=8&&h<48&&L<.5&&sa<.58)return'ブラウン';if(h>=48&&h<100&&sa<.35&&L<.6)return'カーキ';
- if(h<14||h>=345)return L<.32?'ワイン':L>.72?'ピンク':'赤';if(h<38)return'オレンジ';if(h<70)return'黄';if(h<140)return'緑';if(h<182)return L>.55?'ミント':'緑';if(h<252)return L<.34?'紺':h<212&&L>.5||L>.7?'水色':'青';if(h<300)return'紫';return L>.6?'ピンク':'ワイン'};
+ if(h<14||h>=345)return L<.32?'ワイン':L>.72?'ピンク':'赤';if(h<38)return'オレンジ';if(h<70)return'黄';if(h<140)return'緑';if(h<182)return L>.55?'ミント':'緑';if(h<252)return L<.34?'紺':h<212&&L>.5||L>.7?'水色':'青';if(h<300)return'紫';return L>.36?'ピンク':'ワイン'};
 // 車の色の名前：純正色ならその名前と、色の系統
 const colNm=c=>{const p=(MODELS[c.mi].pal||[]).find(p=>p[1]===c.col);return p?p[0]:''};
 const palC=n=>PAL.find(p=>p[0]===n)[1];
