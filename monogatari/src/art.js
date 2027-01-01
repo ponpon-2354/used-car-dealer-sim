@@ -126,6 +126,7 @@ function carSpr(bt,col,rear,deco){const key=bt+col+(rear?1:0)+(deco?JSON.stringi
      const fz=d.lz+dz;if(d.chrome&&Math.hypot((A-W/2+.27)*TZ,z-fz)<2.9){C=Math.hypot((A-W/2+.27)*TZ,z-fz)<2?H('#fffbe2'):H('#d4dae6');mat=11}
      else if(!d.chrome&&A>W/2-.42&&z>fz-1.6&&z<fz+1.3){C=A>W/2-.3?H('#fffbd8'):H('#cfe8f4');mat=11}
      else if(A<.17&&z<cl+3.6&&z>cl+.6){C=PLT;mat=12}
+     else if(d.ev&&A<W/2-.1&&z>fz-1.9&&z<fz+1.1){if(Math.abs(z-fz)<.7){C=H('#e8fbff');mat=12}}
      else if(A<W/2-.44&&z>fz-1.9&&z<fz+1.1){C=(z|0)%2?H('#2a2836'):d.chrome?H('#e6eaf2'):H('#4a4a5e');mat=12}
      else if(z<cl+1.8)C=DK}
    else if(X<.1){const fz=d.lz+dz+.8;if(A>W/2-.36&&z>fz-2&&z<fz+1.8){C=A>W/2-.2||z<fz?H('#f0362a'):H('#ffc23a');mat=11}else if(A<.18&&z<cl+5.4&&z>cl+2){C=PLT;mat=12}else if(z<cl+1.8)C=DK}
