@@ -6,7 +6,7 @@ const isSt=k=>k==='stand'||k==='vip'||k==='gold';
 const safeAll=()=>soft(sumDef('safe')+spotSum('safe'),.45,.85),partAll=()=>soft(sumDef('part'),.4,.75),sellAll=()=>soft(sumDef('sell'),12,26)+spotSum('sell'),pullEq=()=>soft(sumDef('pull'),1.8,3.4);
 const restAll=()=>1+.5*Math.max(0,...S.obj.filter(o=>o.k==='sofa').map(lvm))+soft(sumDef('rest'),2,4);
 const buyEq=()=>soft(S.obj.filter(o=>o.k==='buydesk').reduce((a,o)=>a+4*lvm(o),0),8,26);
-const feeOf=(D,l)=>D.fee*lvF(l)*(1+spotSum('fee'))*Math.pow(1.55,S.area);
+const feeOf=(D,l)=>D.fee*lvF(l)*(1+spotSum('fee'))*Math.pow(1.25,S.area);
 // [効果の名前, Lvでの値, 表示のしかた, 店全体の表示]
 const EFF={
  bay:['この場所の整備の速さ',(k,l)=>lvF(l)*(DEFS[k].spd||1),p1,()=>`工具などこみ ${p1(fixMul())}`],

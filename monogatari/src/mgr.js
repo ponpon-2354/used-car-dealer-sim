@@ -14,7 +14,7 @@ const MGR=[null,
 const SKL=[5,15,30],mgTier=g=>SKL.filter(l=>g.lv>=l).length,mgOf=b=>MGR[b.a],mgAct=f=>(S.br||[]).reduce((a,b)=>{const M=mgOf(b);if(!b.mg||M.sk.f!==f)return a;const t=mgTier(b.mg);return a+(t?M.sk.v[t-1]:0)},0);
 function newMg(a){const M=MGR[a],m=14+a*9,g={job:M.job,lv:1,tr:0,xp:0};for(const k of['sales','mech','des','buy'])g[k]=Math.round(k===M.job?m:m*.55);g.buy=Math.min(100,g.buy);return g}
 const mgPow=g=>{const o=['sales','mech','des','buy'].reduce((a,k)=>a+(k===g.job?0:g[k]),0);return .45+Math.pow(g[g.job]*1.3+o*.6,.7)/70};
-const brInc=b=>BRC[b.a]/50*Math.pow(b.lv,1.15)*(b.mg?mgPow(b.mg):.45)*(.6+S.trust/150)*(1+mgAct('ball'));
+const brInc=b=>BRP[b.a]*Math.pow(b.lv,.8)*(b.mg?Math.pow(mgPow(b.mg),.7):.5)*(.6+S.trust/150)*(1+mgAct('ball'));
 const mgC=g=>Math.round(lvC(g)*.7),mgTC=(b,k)=>Math.max(20,Math.round(BRC[b.a]*.03*k*Math.pow(1.13,b.mg.tr)));
 const MTR=[['接客の特訓','sales',1],['整備の講習','mech',1],['美術館めぐり','des',1],['市場の視察','buy',1],['経営者合宿','all',3.2]];
 function mgLevel(b){const g=b.mg,t=mgTier(g);g.lv++;lvUp(g);return mgTier(g)>t}
@@ -23,5 +23,7 @@ const mgNeed=g=>6+g.lv*2;
 function mgExp(b,n){const g=b.mg;if(g.lv>=50)return;g.xp=(g.xp||0)+n;while(g.lv<50&&g.xp>=mgNeed(g)){g.xp-=mgNeed(g);const up=mgLevel(b),M=mgOf(b);if(up){if(live){ban('特技アップ！');sfx('fan')}note(`${M.n}がLv${g.lv}に！ 特技「${M.sk.n}」${'★'.repeat(mgTier(g))}`,'star')}else note(`${AREAS[b.a].n}支店の${M.n}がLv${g.lv}になった`,'shop')}}
 function mgTrain(b,k){const g=b.mg;g.tr++;const n=7+Math.floor(b.a*1.3);for(const q of k==='all'?['sales','mech','des','buy']:[k])g[q]+=n;g.buy=Math.min(100,g.buy);mgExp(b,k==='all'?12:4);return n}
 function mgWeek(){for(const b of S.br)mgExp(b,b.lv);const f=mgAct('mfan'),r=mgAct('mrp');if(f)addFans(Math.max(1,Math.round(Math.sqrt(S.fans)*f)));S.rp+=r}
+// グループ売上（ランキング用）。本店に入るお金は利益の分だけ
+const brSale=b=>brInc(b)*BRS[b.a];
 // 以前のデータ：店長だったスタッフは本店へもどし、利益が下がらないところまで新しい店長を育てておく
 function mgMigrate(){let n=0;for(const b of S.br){if(b.mg)continue;const m=S.staff.find(s=>s.id===b.m),old=m?.45+Math.pow(m.sales*1.3+m.buy+m.mech*.6+m.des*.4,.7)/70:0;b.mg=newMg(b.a);while(b.mg.lv<50&&mgPow(b.mg)<old)mgLevel(b);if(m)n++;delete b.m}S.staff.forEach(s=>{delete s.br});return n}
