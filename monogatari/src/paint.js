@@ -11,7 +11,7 @@ const palC=n=>PAL.find(p=>p[0]===n)[1];
 function colPick(M){const r=Math.random();if(r<.45)return WHT;if(r<.6)return BLK;if(r<.75)return GRY;const a=((M&&M.c)||CARCOL).filter(c=>!['白','黒','グレー'].includes(colN(c)));return pick(a.length?a:CARCOL.filter(c=>!['白','黒','グレー'].includes(colN(c))))}
 const colTag=(c,nm)=>`<span class="tg"><i style="display:inline-block;width:11px;height:11px;border:1px solid #5a3a28;border-radius:3px;background:${c};vertical-align:-1px;margin-right:3px"></i>${nm?`${nm}（${colN(c)}）`:colN(c)}</span>`;
 /* 塗装：整備士がピットやリフトで塗る */
-const paintC=c=>Math.round(5+MODELS[c.mi].v*.04),paintMul=()=>1+S.obj.filter(o=>o.k==='paint').reduce((a,o)=>Math.max(a,lvm(o)),0);
+const paintC=c=>Math.round(3+MODELS[c.mi].sp[ag_(c)]*.05),paintMul=()=>1+S.obj.filter(o=>o.k==='paint').reduce((a,o)=>Math.max(a,lvm(o)),0);
 const hasMech=()=>crew().some(s=>s.job==='mech');
 function paintGo(c,col){const v=paintC(c);pay(v,'part');addCost(c,v);c.pt={col,p:0,v};if(c.loc==='stand'&&!viewed(c)){c.loc='store';c.ob=0}fillStands()}
 function paintCancel(c){if(!c.pt)return;if(c.pt.p<=0){gain(c.pt.v);addCost(c,-c.pt.v)}c.pt=null;if(c.loc==='fix'&&!needFix(c)){c.loc='store';c.ob=0}fillStands()}
