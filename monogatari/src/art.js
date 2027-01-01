@@ -60,15 +60,15 @@ const carCache={};
 // deco: {stripe,wing,rack,pat,pc,gold,low,lamp,roof}
 function carSpr(bt,col,rear,deco){const key=bt+col+(rear?1:0)+(deco?JSON.stringify(deco):'');if(carCache[key])return carCache[key];
  const d=BODY[bt],L=d.L,W=d.W,D=deco||{},lift=D.lift||0,low=D.low?1:0,cl=Math.max(1.4,d.cl+lift-low),dz=lift-low;
- const wing=d.wing||D.wing,Hm=36,ox=Math.ceil(W*HW)+3,oy=Hm+3,w=Math.ceil((L+W)*HW)+6,h=Math.ceil((L+W)*HH)+Hm+6;
+ const TP=d.box?.006:.0125,wing=d.wing||D.wing,Hm=36,ox=Math.ceil(W*HW)+3,oy=Hm+3,w=Math.ceil((L+W)*HW)+6,h=Math.ceil((L+W)*HH)+Hm+6;
  const topA=[];for(let k=0;k<=150;k++){const x=L*k/150;let s=0;for(const o of[-.05,-.025,0,.025,.05])s+=lerpP(d.top,Math.max(0,Math.min(L,x+o)));topA.push(s/5+dz)}
  const top=x=>{const f=Math.max(0,Math.min(1,x/L))*150,a=f|0;return a>=150?topA[150]:topA[a]+(topA[a+1]-topA[a])*(f-a)};
  const belt=d.belt+dz,wr=d.r;
  // 0以上なら内側（単位はだいたいドット）
- const F=(X,Y,z)=>{const a=Math.abs(Y),e=a/(W/2),bow=.16*e*e;const Xs=X>L/2?X+bow*Math.min(1,(X-L/2)):X-bow*Math.min(1,(L/2-X))*.7;
-  let f=Math.min(X,L-X);f=Math.min(Xs,L-Xs)*TZ;let hw=W/2;const q=Math.min(Xs,L-Xs);if(q<.3)hw*=1-.13*(1-q/.3)**2;
-  if(z>belt)hw-=(z-belt)*.0125;else if(z<belt-5)hw-=(belt-5-z)*.004;
-  f=Math.min(f,(hw-a)*TZ);let zt=top(Xs);zt-=2.6*Math.pow(Math.min(1,a/hw),5);f=Math.min(f,zt-z,z-cl);
+ const F=(X,Y,z)=>{const a=Math.abs(Y),e=a/(W/2),bow=(d.box?.07:.16)*e*e;const Xs=X>L/2?X+bow*Math.min(1,(X-L/2)):X-bow*Math.min(1,(L/2-X))*.7;
+  let f=Math.min(X,L-X);f=Math.min(Xs,L-Xs)*TZ;let hw=W/2;const q=Math.min(Xs,L-Xs);if(q<.3)hw*=1-(d.box?.06:.13)*(1-q/.3)**2;
+  if(z>belt)hw-=(z-belt)*TP;else if(z<belt-5)hw-=(belt-5-z)*.004;
+  f=Math.min(f,(hw-a)*TZ);let zt=top(Xs);zt-=(d.box?1.5:2.6)*Math.pow(Math.min(1,a/hw),d.box?8:5);f=Math.min(f,zt-z,z-cl);
   if(d.bed&&X>d.bed[0]&&X<d.bed[1]&&a<hw-.07)f=Math.min(f,d.bed[2]+dz-z);
   if(d.cabin&&X>d.cabin[0]&&X<d.cabin[1]&&a<hw-.1){const seat=(X-d.cabin[0]<.34&&a>.1&&a<.46)?15+dz:7+dz;f=Math.min(f,seat-z)}
   for(const wx of d.wh){const dx=(X-wx)*TZ,zz=z-wr;if(a>W/2-.36){const rr=Math.hypot(dx,zz);if(rr<wr+1.5&&z<top(Xs)-1.6)f=Math.min(f,rr-wr-1.5)}}
@@ -101,7 +101,7 @@ function carSpr(bt,col,rear,deco){const key=bt+col+(rear?1:0)+(deco?JSON.stringi
    if(nz>.55&&nz<.86&&ny>.2)k=4;
    C=k%1?T[k|0].map((c,n)=>(c+T[Math.min(4,(k|0)+1)][n])/2):T[k];const zt=top(X),side=ny>.6,end=Math.abs(nx)>.55&&nz<.6;
    const inWS=X>d.ws[0]&&X<d.ws[1],inRW=X>d.rw[0]-.01&&X<d.rw[1];
-   const hw2=W/2-Math.max(0,(z-belt))*.0125;
+   const hw2=W/2-Math.max(0,(z-belt))*TP;
    if(D.stripe&&A>.06&&A<.24&&!side)C=H(D.stripe);
    if(d.band&&z>17&&z<20&&X<2.3)C=H(D.stripe||'#e8823a');
    if(pc&&side&&z>cl+3&&z<belt-1){const q=D.pat;let on=0;
@@ -117,7 +117,7 @@ function carSpr(bt,col,rear,deco){const key=bt+col+(rear?1:0)+(deco?JSON.stringi
      if(on)C=q==='wood'&&(z|0)%3===0?hx(sh(D.pc,.7)):pc}
    if(pc&&D.pat==='flame'&&!side&&X>L*.72&&nz>.5&&((Y*9+9|0)%2))C=pc;
    if(D.roof&&z>belt+3&&nz>.5&&!inWS&&!inRW)C=H(D.roof);
-   if(z>belt+.5&&side&&X>d.win[0]&&X<d.win[1]&&z<zt-2.1&&!d.pil.some(p=>Math.abs(X-p)<.035)){mat=10;const s=((X*TZ*.8+(z-belt))/11)%1;C=s<.2?GL[4]:z>belt+5?GL[2]:GL[3]}
+   if(z>belt+.5&&side&&X>d.win[0]&&X<d.win[1]&&z<zt-2.1&&!d.pil.some(p=>Math.abs(X-p)<.035)){mat=10;const s=((X*TZ*.8+(z-belt))/11)%1;C=d.priv&&X<d.priv?(s<.12?GL[2]:z>belt+6?GL[0]:GL[1]):s<.2?GL[4]:z>belt+5?GL[2]:GL[3]}
    else if(inWS&&nx*(rear?-1:1)>.15&&z>belt-.6&&A<hw2-.07&&z<zt+.5){mat=10;const s=(Y*.9+X*.5+3)%1;C=s<.18?GL[4]:s<.3?GL[3]:GL[2];if(d.cabin)C=s<.3?GL[4]:GL[3]}
    else if(inRW&&nx*(rear?-1:1)<-.1&&z>belt&&A<hw2-.08){mat=10;C=(Y+X+3)%1<.2?GL[3]:GL[1]}
    else if(d.cabin&&X>d.cabin[0]&&X<d.cabin[1]&&A<W/2-.1){C=X-d.cabin[0]<.34&&z>11?H('#c98a4a'):H('#3a2630');if(nz<.5&&z>10)C=H('#8a5428')}
@@ -134,6 +134,7 @@ function carSpr(bt,col,rear,deco){const key=bt+col+(rear?1:0)+(deco?JSON.stringi
      else if(d.chrome&&Math.abs(z-belt+2.4)<.6)C=H('#f2f4f8');
      else{const ds=[...d.pil,d.win[1]-.04,d.bed?1.5:9];for(const p of ds)if(Math.abs(X-p)<.028&&z<belt&&z>cl+1.5)C=T[0];
        for(const p of d.pil)if(X<p-.06&&X>p-.19&&Math.abs(z-belt+1.9)<.7)C=T[4];
+       if(d.rail&&X>.12&&X<d.rail&&Math.abs(z-belt+1.6)<.55)C=DK;
        if(d.intake&&X>.86&&X<1.12&&z>cl+3&&z<belt-1)C=H('#221c2c');
        if(Math.abs(z-(belt-4))<.5&&1)C=C.map(v=>v*.86)}}
    if(d.intake&&X<.62&&X>.2&&nz>.6&&A<.35&&(X*20|0)%2)C=H('#2a2434')}
