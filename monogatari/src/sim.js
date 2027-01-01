@@ -65,12 +65,12 @@ function fillStands(){const free=S.obj.filter(o=>DEFS[o.k].bay&&!S.cars.some(c=>
  if(target()||crew().some(s=>s.job==='mech'))for(const o of free){const c=q.shift();if(!c)break;c.loc='fix';c.ob=o.id;c.c0=c.cond}
  for(const o of stands().sort((a,b)=>'stand vip gold'.indexOf(b.k)-'stand vip gold'.indexOf(a.k))){if(S.cars.some(c=>c.ob===o.id))continue;const c=S.cars.filter(c=>c.loc==='store'&&!c.svc&&!needFix(c)).sort((a,b)=>price(b)-price(a))[0];if(c){c.loc='stand';c.ob=o.id}}}
 // クレームの起こりやすさ（整備が足りないほど高い）
-const risk=c=>cl(Math.pow((100-c.cond)/100,1.5)*1.05*(1-Math.min(.6,sumDef('safe')+spotSum('safe')))+.004,.004,.9);
+const risk=c=>cl(Math.pow((100-c.cond)/100,1.5)*1.05*(1-safeAll())+.004,.004,.9);
 const lvm=o=>1+.25*((o.lv||1)-1);
 const models=()=>MODELS.map((m,i)=>i).filter(i=>(MODELS[i].a||0)<=S.area).sort((a,b)=>MODELS[a].v-MODELS[b].v);
 /* 仕入れ担当：能力で値段と台数がきまる */
 const BUYR=[[0,1.17,1.24],[10,1.10,1.167],[30,.967,1.033],[50,.9,.967],[70,.833,.933],[100,.767,.833]];
-const buyAb=s=>Math.min(100,Math.round((s.buy||0)+Math.min(2,S.obj.filter(o=>o.k==='buydesk').length)*4+spotSum('buy')+(s.tr_==='eye'?4:0)));
+const buyAb=s=>Math.min(100,Math.round((s.buy||0)+buyEq()+spotSum('buy')+(s.tr_==='eye'?4:0)));
 const buyRange=v=>{for(let k=1;k<BUYR.length;k++)if(v<=BUYR[k][0]){const a=BUYR[k-1],b=BUYR[k],t=(v-a[0])/(b[0]-a[0]);return[a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}return[BUYR[5][1],BUYR[5][2]]};
 const buyCount=v=>v>=95?5:v>=70?4:v>=45?3:v>=25?2:1;
 const buyers=()=>crew().filter(s=>s.job==='buy');
@@ -107,9 +107,9 @@ function note(t,i){S.log.unshift(`${S.y}年${S.m}月${S.w}週 ${t}`);S.log.lengt
 function spotSum(f){return SPOTS.reduce((a,s)=>a+(S.spots.includes(s.k)&&s[f]||0),0)+mgAct(f)}
 function sumDef(f){return S.obj.reduce((a,o)=>a+(DEFS[o.k][f]||0)*lvm(o),0)}
 const fixMul=()=>1+sumDef('fix')+spotSum('fix');
-const devMul=()=>1+Math.min(.8,sumDef('dev'))+spotSum('dev');
-const pull=()=>(1+Math.min(1.8,sumDef('pull'))+spotSum('pull')+(S.ad?S.ad.p:0))*(S.sale>0?3.2:1);
-const visitRate=()=>(1.9+Math.pow(S.fans,.42)*.17+Math.min(3,R.avg*.05))*pull()*(.75+S.trust/200);
+const devMul=()=>1+soft(sumDef('dev'),.8,1.7)+spotSum('dev');
+const pull=()=>(1+pullEq()+spotSum('pull')+(S.ad?S.ad.p:0))*(S.sale>0?3.2:1);
+const visitRate=()=>(1.9+Math.pow(S.fans,.42)*.17+soft(R.avg*.05,3,6))*pull()*(.75+S.trust/200);
 function can(k,i,j,f,ig){const[w,d]=fp2(k,f),D=DEFS[k];if(i<0||j<0||i+w>S.gw||j+d>S.gd)return'敷地の外です';
  const z=zoneAt(i,j);for(let a=0;a<w;a++)for(let b=0;b<d;b++)if(zoneAt(i+a,j+b)!==z)return'エリアをまたいでいます';
  if(D.z==='in'&&z!=='in')return'販売店（木の床）専用です';if(D.z==='fac'&&z!=='fac')return'整備工場専用です';if(D.z==='out'&&z!=='out')return'屋外専用です';if(D.cat===0&&z==='fac')return'整備工場には置けません';
@@ -147,7 +147,7 @@ function next(e){const p=e.plan.shift();if(p==='claim'){const o=S.obj.find(q=>q.
  const sc=c=>{let s=Math.random()*25+(R.env[c.ob]||0)*.5;if(e.T.b.includes(MODELS[c.mi].b))s+=35;if(c.cu&&e.T.c.includes(c.cu.con))s+=30;if(price(c)>e.bud)s-=45;return s};
  const c=cs.sort((a,b)=>sc(b)-sc(a))[0];e.seen['c'+c.id]=1;e.car=c.id;e.tg=S.obj.find(o=>o.id===c.ob);e.st='tocar';goTo(e,e.tg,'j')}
 function judge(e,c,sp){const M=MODELS[c.mi],p=price(c),v=value(c);let s=18;if(e.T.b.includes(M.b))s+=24;else s-=4;if(c.cu){s+=c.cu.sc*.55;if(e.T.c.includes(c.cu.con))s+=18}if(S.trend&&(S.trend.k===M.b||(c.cu&&S.trend.k===c.cu.con)))s+=18;s+=dexStar(c.mi)*2.5;
- s+=(c.cond-55)*.42+(1.14-p/v)*85+Math.min(24,(R.env[c.ob]||0)*.55)+(e.mood-35)*.35;const sell=Math.min(12,sumDef('sell'))+spotSum('sell');s+=sell*(sp?1.2:.6);if(sp)s+=5+Math.sqrt(sp.sales)*2.1;if(S.sale>0)s+=14;if(sp&&sp.tr_==='smile')s+=7;if(S.war)s+=8;s+=(S.trust-50)*.14;s-=Math.max(0,S.area-1)*1.5;
+ s+=(c.cond-55)*.42+(1.14-p/v)*85+soft((R.env[c.ob]||0)*.55,24,42)+(e.mood-35)*.35;const sell=sellAll();s+=sell*(sp?1.2:.6);if(sp)s+=5+Math.sqrt(sp.sales)*2.1;if(S.sale>0)s+=14;if(sp&&sp.tr_==='smile')s+=7;if(S.war)s+=8;s+=(S.trust-50)*.14;s-=Math.max(0,S.area-1)*1.5;
  if(p>e.bud*1.15)return{ok:0,why:'予算オーバー…'};if(p>e.bud)s-=22;return{ok:Math.random()*100<cl(s,4,94),s,why:c.cond<55?pick(['ちょっとボロいかな','こわれそうで心配…']):p/v>1.2?'お高いなぁ…':e.T.b.includes(M.b)?'うーん、迷うなぁ':'好みとちがうかも'}}
 function sellCar(e,c,sp,mul=1){const p=Math.max(1,Math.round(price(c)*mul)),op=sp?rollOpt(sp.sales):[],os=op.reduce((a,q)=>a+q.v,0),C=S.cust[e.k],o=S.obj.find(q=>q.id===c.ob),[x,y]=o?mid(o):[e.x,e.y];earn(p,'car');saleRec(c,p,sp&&sp.id);dexAdd(c);msAdd('sold');if(c.cond>=89.99)msAdd('good');if(os){earn(os,'opt');const h=HF();h.opn=(h.opn||0)+op.length;h.opv=(h.opv||0)+os;hS(sp.id,'on',op.length);hS(sp.id,'ov',os);S.cnt.opn=(S.cnt.opn||0)+op.length;S.cnt.opv=(S.cnt.opv||0)+os;msAdd('opt',op.length)}S.cars=S.cars.filter(q=>q!==c);S.cnt.sold++;const good=Math.round(6+(c.cond-40)*.16+(c.cu?c.cu.sc*.35:0)+(e.mood-30)*.2);
  C.n++;C.h+=Math.max(2,good);popAt(x,y,34,'coin',yen(p),'#ffe24a');if(os){const q=R.pop[R.pop.length-1];q.t2='+'+yen(os);q.life=2.3}combo(x,y);popAt(e.x,e.y,30,'heart','+'+Math.max(2,good),'#ff8ab0');addFans(1+(c.cond>=80?1+S.fans*.0008:0)+(c.cu?c.cu.sc/8:0)-(c.cond<40?2:0));S.rp+=1+S.rank;S.trust=cl(S.trust+(c.cond>=80?1.1*(1-S.trust/112):c.cond>=60?.2:-.3),0,100);if(S.war){const w=Math.max(1,Math.round(p*.03));pay(w,'claim')}if(Math.random()<risk(c))S.claims.push({id:S.nid++,k:e.k,mi:c.mi,col:c.col,cu:c.cu,cond:c.cond,p,w:ri(2,6),war:S.war});if(S.sale<=0)S.fever=Math.min(100,S.fever+9);
@@ -163,7 +163,7 @@ function custTick(e,dt){if(e.cat)return catTick(e,dt);if(e.bt>0&&(e.bt-=dt)<=0)e
  if(e.st==='claim'){if(e.done||e.t<-20){e.st='wait';e.t=1}return}
  if(e.st==='deal'){if(e.dd||e.t<-20){e.car=0;e.tk=0;fr(e);e.st='wait';e.t=1.7}return}
  if(e.st==='wait'&&e.t<=0)next(e);
- else if(e.st==='use'&&e.t<=0){const o=e.tg,D=DEFS[o.k];if(S.obj.includes(o)){let u=D.use*lvm(o)+spotSum('mood');if(o.k==='kids'&&(e.k==='dad'||e.k==='mom'))u+=14;e.mood+=u;if(D.fee){const f=Math.max(1,Math.round(D.fee*lvm(o)*(1+spotSum('fee'))*Math.pow(1.55,S.area)));earn(f,'fee');popAt(e.x,e.y,28,'coin','+'+f,'#ffe24a')}else popAt(e.x,e.y,28,'heart','','#ff8ab0');if(o.k==='toilet')addFans(1);if(Math.random()<.4)say(e,pick({vending:['ゴクゴク','冷えてる！'],bench:['ふぅ〜'],sofa:['ふかふか〜'],coffee:['いい香り！'],kids:['わーい！'],toilet:['ピカピカだ！'],gacha:['レア出た！'],cafe:['うまい！'],ramen:['うまい！！','おかわり！'],tv:['いけー！'],massage:['ごくらく〜'],slide:['ひゃっほー！'],ev:['充電完了！'],gas:['満タンで！'],sim:['ブォーン！'],mag:['へぇ〜']}[o.k]||['いいね！']))}e.st='wait';e.t=.3}
+ else if(e.st==='use'&&e.t<=0){const o=e.tg,D=DEFS[o.k];if(S.obj.includes(o)){let u=D.use*lvm(o)+spotSum('mood');if(o.k==='kids'&&(e.k==='dad'||e.k==='mom'))u+=14*lvm(o);e.mood+=u;if(D.fee){const f=Math.max(1,Math.floor(feeOf(D,o.lv||1)+Math.random()));earn(f,'fee');popAt(e.x,e.y,28,'coin','+'+f,'#ffe24a')}else popAt(e.x,e.y,28,'heart','','#ff8ab0');if(o.k==='toilet')addFans(Math.floor(lvm(o)+Math.random()));if(Math.random()<.4)say(e,pick({vending:['ゴクゴク','冷えてる！'],bench:['ふぅ〜'],sofa:['ふかふか〜'],coffee:['いい香り！'],kids:['わーい！'],toilet:['ピカピカだ！'],gacha:['レア出た！'],cafe:['うまい！'],ramen:['うまい！！','おかわり！'],tv:['いけー！'],massage:['ごくらく〜'],slide:['ひゃっほー！'],ev:['充電完了！'],gas:['満タンで！'],sim:['ブォーン！'],mag:['へぇ〜']}[o.k]||['いいね！']))}e.st='wait';e.t=.3}
  else if(e.st==='view'){const c=S.cars.find(q=>q.id===e.car);if(!c||c.loc!=='stand'){e.car=0;fr(e);e.st='wait';e.t=.4;return}
   if(e.t>0)return;if(e.sp&&!e.sp.at&&e.t>-5)return;if(e.sp&&e.sp.at&&!e.tk){e.tk=1;e.t=1.5;say(e.sp,pick(['おすすめです！','いい車ですよ〜','試乗もどうぞ！','お買い得です！']),1.4);return}
   const s=e.sp&&e.sp.at?e.sp.s:null,r=judge(e,c,s);if(s)s.en=Math.max(0,s.en-(s.tr_==='tough'?5:9));
@@ -176,9 +176,9 @@ function staffTick(r,dt){const s=r.s;if(r.bt>0&&(r.bt-=dt)<=0)r.bub=null;if(r.ch
  const ar=r.path&&r.path.length?step(r,dt,2.9):true;
  if(r.act==='serve'){if(ar){r.at=1}if(!r.cu||r.cu.dead){r.act='idle';r.t=.5;r.at=0}return}
  if(r.act==='dev'){if(ar){r.at=1;r.work=1}return}
- if(r.act==='rest'){if(ar){if(!r.bub&&Math.random()<dt*.5)say(r,'すやすや…',1.5);const so=(S.obj.some(o=>o.k==='sofa')?1.5:1)+Math.min(2,sumDef('rest'));s.en+=dt*11*so;if(s.en>=s.enx){s.en=s.enx;r.act='idle';r.t=.3;say(r,'元気いっぱい！')}}return}
+ if(r.act==='rest'){if(ar){if(!r.bub&&Math.random()<dt*.5)say(r,'すやすや…',1.5);const so=restAll();s.en+=dt*11*so;if(s.en>=s.enx){s.en=s.enx;r.act='idle';r.t=.3;say(r,'元気いっぱい！')}}return}
  if(r.act==='fix'){const c=S.cars.find(q=>q.id===r.car);if(!c||c.loc!=='fix'){r.act='idle';r.t=.2;r.car=0;return}if(!ar)return;r.work=1;const o=S.obj.find(q=>q.id===c.ob),v=(3.8+s.mech*.085)*fixMul()*lvm(o)*(DEFS[o.k].spd||1)*(s.tr_==='fast'?1.3:1);c.cond=Math.min(100,c.cond+v*dt);s.en-=dt*(s.tr_==='tough'?1.2:2.1);
-  if(c.cond>=goalOf(c)){const[x,y]=mid(o),pc=Math.max(1,Math.round(MODELS[c.mi].v*.1*(1-Math.min(.5,sumDef('part')))*(c.cond-(c.c0||0))/100));pay(pc,'part');hS(s.id,'fx');msAdd('fix');c.cost+=pc;popAt(x,y,36,'wrench','整備完了！','#a8ecff');S.rp+=1;r.cheer=1;sfx('fix');c.loc='store';c.ob=0;c.want=0;if(c.svc)svcDone(c,o);r.car=0;r.act='idle';r.t=.4;fillStands()}
+  if(c.cond>=goalOf(c)){const[x,y]=mid(o),pc=Math.max(1,Math.round(MODELS[c.mi].v*.1*(1-partAll())*(c.cond-(c.c0||0))/100));pay(pc,'part');hS(s.id,'fx');msAdd('fix');c.cost+=pc;popAt(x,y,36,'wrench','整備完了！','#a8ecff');S.rp+=1;r.cheer=1;sfx('fix');c.loc='store';c.ob=0;c.want=0;if(c.svc)svcDone(c,o);r.car=0;r.act='idle';r.t=.4;fillStands()}
   else if(s.en<=0){r.car=0;r.act='idle';r.t=.1}return}
  // idle
  if(s.en<=0){r.act='rest';say(r,'おつかれ…');const o=S.obj.filter(q=>['sofa','bench','brk','massage'].includes(q.k));if(o.length)goTo(r,pick(o));return}
