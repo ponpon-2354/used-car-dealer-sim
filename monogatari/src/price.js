@@ -24,3 +24,16 @@ function ageFix(){for(const c of[...S.cars,...(S.market||[])])if(c.ag==null){con
 // 1台の売上が下がったぶん、進出と拡張の費用も下げる
 for(let i=1;i<AREAS.length;i++)AREAS[i].c=Math.round(AREAS[i].c*.65/50)*50;
 for(const k in EXP)EXP[k].c=EXP[k].c.map(v=>Math.round(v*.7/50)*50);
+/* ===== 買値と利益の表示 ===== */
+// 店で売るときは、保証をつけていれば売値の3%もひく
+const warC=p=>S.war?Math.max(1,Math.round(p*.03)):0;
+const pft=(c,p,sub)=>Math.round(p-(c.cost||0)-(sub||0));
+const shopP=(c,p,sub)=>pft(c,p==null?price(c):p,(sub||0)+warC(p==null?price(c):p));
+const pfTx=v=>`<span style="white-space:nowrap;color:${v>=0?'#1f7a3a':'#c8300f'}">${v>=0?'利益 +':'赤字 −'}${yen(Math.abs(v))}</span>`;
+// 買値と、あとからかけた費用（ex：部品・塗装・カスタム）
+const costTx=c=>{const x=c.ex||0,b=(c.cost||0)-x;return c.ex==null?(c.cost?`買値と整備 ${yen(c.cost)}`:'買値 なし'):(b>0?`買値 ${yen(b)}`:'買値 なし')+(x?`＋整備など ${yen(x)}`:'')};
+function addCost(c,v){c.cost=(c.cost||0)+v;if(c.ex!=null)c.ex=Math.max(0,c.ex+v)}
+// 仕入れ前の見込み：いまの整備の基準まで直して店頭で売った場合
+const fixTo=c=>Math.max(c.cond,S.pol||0),partC=(c,to)=>to-c.cond<.5?0:Math.max(1,Math.round(MODELS[c.mi].sp[ag_(c)]*.1*(1-partAll())*(to-c.cond)/100));
+const estP=c=>Math.round(valAt(c,fixTo(c))*S.mk),estG=(c,buy)=>{const p=estP(c);return Math.round(p-buy-partC(c,fixTo(c))-warC(p))};
+const pfMk=(c,d)=>`<small style="font-size:12px">${pfTx(shopP({...c,mk:cl(c.mk+d,-.5,1)}))}</small>`;
