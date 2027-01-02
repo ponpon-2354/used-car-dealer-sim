@@ -184,7 +184,7 @@ const BODY={
  sports:{n:'スポーツ',L:2.75,W:1.3,cl:2.3,r:4.7,wh:[.54,2.2],belt:11.4,top:[[0,10],[.05,12.4],[.5,13],[1.05,17.6],[1.5,17.6],[2.02,11.6],[2.6,9],[2.75,5.5]],ws:[1.52,2.04],rw:[.55,1.05],win:[.95,1.9],pil:[1.36],lz:7.4,wing:1},
  open:{n:'オープン',L:2.55,W:1.25,cl:2.6,r:4.6,wh:[.5,2.04],belt:12,top:[[0,9],[.06,12.4],[.7,13],[1.62,12.6],[1.64,18],[1.72,18],[1.92,12.6],[2.45,10.8],[2.55,7]],ws:[1.62,1.94],rw:[9,9],win:[9,9],pil:[],lz:8.6,cabin:[.78,1.6]},
  truck:{n:'軽トラ',L:1.96,W:1.04,cl:3,r:3.8,wh:[.38,1.6],belt:13.4,top:[[0,11],[1.17,11],[1.19,21.6],[1.26,23.4],[1.56,23.4],[1.8,14.4],[1.92,12.6],[1.96,8]],ws:[1.58,1.82],rw:[9,9],win:[1.27,1.74],pil:[],lz:10,bed:[.05,1.14,7],box:1},
- classic:{n:'クラシック',L:2.55,W:1.18,cl:3,r:4.7,wh:[.5,2.04],belt:13,top:[[0,7],[.1,11.5],[.45,13.4],[.7,19.6],[.9,21.4],[1.45,21.4],[1.74,14.4],[2.3,13.4],[2.5,10.5],[2.55,7]],ws:[1.47,1.76],rw:[.46,.72],win:[.62,1.66],pil:[1.14],lz:10,chrome:1,white:1},
+ classic:{n:'クラシック',L:2.55,W:1.24,cl:3.4,r:5,wh:[.5,2.08],belt:15.4,top:[[0,8],[.07,12.6],[.24,17],[.36,22.6],[.5,24.6],[1.28,24.8],[1.42,23.4],[1.5,16.6],[2.3,15.6],[2.42,14],[2.47,7],[2.55,5.6]],ws:[1.36,1.53],rw:[.1,.4],win:[.42,1.34],pil:[.9],lz:13,chrome:1,white:1,fen:.17,gt:21.6},
  super:{n:'スーパーカー',L:2.8,W:1.38,cl:2,r:4.9,wh:[.58,2.22],belt:10,top:[[0,11],[.06,13],[.7,14],[1.2,16.4],[1.55,16.2],[2.15,10],[2.66,7],[2.8,4.5]],ws:[1.57,2.17],rw:[.66,1.12],win:[1.0,1.98],pil:[],lz:6.8,intake:1},
  camper:{n:'キャンパー',L:3.0,W:1.4,cl:3.4,r:4.7,wh:[.62,2.4],belt:14.2,top:[[0,12],[.02,24.6],[.1,26.2],[.9,28],[1.35,30.6],[1.7,31.8],[1.92,31.8],[1.95,22.6],[2.6,22.6],[2.86,14.8],[2.95,13.2],[3,8]],ws:[2.58,2.9],rw:[9,9],win:[.56,2.6],pil:[1.95],pan:[[1.34,2.06]],lz:9.6,box:1,gt:20.6,priv:1.5,trim:5.4,bunk:{x0:1.6,x1:2.84,z:22.6,up:1.2,top:[[1.6,31.8],[1.95,32],[2.3,31],[2.6,28.8],[2.78,26],[2.84,24]]}},
  wagon:{n:'ワゴン',L:2.8,W:1.24,cl:3,r:4.6,wh:[.52,2.24],belt:12.8,top:[[0,11],[.05,14],[.24,20.6],[.45,21.6],[1.66,21.6],[2.1,13.6],[2.7,11.8],[2.8,8]],ws:[1.68,2.12],rw:[.05,.25],win:[.24,2.0],pil:[.82,1.38],lz:9.8,rack:1}};
@@ -203,13 +203,14 @@ function carSpr(bt,col,rear,deco){const key=bt+col+(rear?1:0)+(deco?JSON.stringi
  const belt=d.belt+dz,wr=d.r;
  // 0以上なら内側（単位はだいたいドット）
  const F=(X,Y,z)=>{const a=Math.abs(Y),e=a/(W/2),bow=(d.box?.07:.16)*e*e;const Xs=X>L/2?X+bow*Math.min(1,(X-L/2)):X-bow*Math.min(1,(L/2-X))*.7;
-  let f=Math.min(X,L-X);f=Math.min(Xs,L-Xs)*TZ;let hw=W/2;const q=Math.min(Xs,L-Xs);if(q<.3)hw*=1-(d.box?.06:.13)*(1-q/.3)**2;
+  let f=Math.min(X,L-X);f=Math.min(Xs,L-Xs)*TZ;let hw=W/2-(d.fen||0);const q=Math.min(Xs,L-Xs);if(q<.3)hw*=1-(d.box?.06:.13)*(1-q/.3)**2;
   if(z>belt)hw-=(z-belt)*TP;else if(z<belt-5)hw-=(belt-5-z)*.004;
   f=Math.min(f,(hw-a)*TZ);let zt=top(Xs);zt-=(d.box?1.5:2.6)*Math.pow(Math.min(1,a/hw),d.box?8:5);f=Math.min(f,zt-z,z-cl);
   if(d.bunk){const k=d.bunk,zu=k.z+(X-k.x0)*k.up+dz,e2=Math.pow(Math.min(1,a/(W/2)),4),xe=k.x1-e2*.16;f=Math.max(f,Math.min((X-k.x0)*TZ,(xe-X)*TZ,(W/2-Math.max(0,z-belt)*TP-a)*TZ,lerpP(k.top,X+e2*.1)+dz-2.4*e2-z,z-zu))}
   if(d.bed&&X>d.bed[0]&&X<d.bed[1]&&a<hw-.07)f=Math.min(f,d.bed[2]+dz-z);
   if(d.cabin&&X>d.cabin[0]&&X<d.cabin[1]&&a<hw-.1){const seat=(X-d.cabin[0]<.34&&a>.1&&a<.46)?15+dz:7+dz;f=Math.min(f,seat-z)}
   for(const wx of d.wh){const dx=(X-wx)*TZ,zz=z-wr;if(a>W/2-.36){const rr=Math.hypot(dx,zz);if(rr<wr+1.5&&z<top(Xs)-1.6)f=Math.min(f,rr-wr-1.5)}}
+  if(d.fen){let e=Math.min((W/2-.02-a)*TZ,cl+1.4-z,z-cl+.6,(X-d.wh[0])*TZ,(d.wh[1]-X)*TZ);for(const wx of d.wh){const dx=(X-wx)*TZ,zz=z-wr;e=Math.max(e,Math.min((W/2-a)*TZ,(a-W/2+.38)*TZ,wr+3.4-Math.hypot(dx*(dx*(wx>L/2?1:-1)<0?.66:.92),zz),Math.hypot(dx,zz)-wr-.7,z-cl+1))}f=Math.max(f,e,2.9-Math.hypot((X-L+.3)*TZ,(a-W/2+.3)*TZ,z-d.lz-dz))}
   return f};
  const hit=(X,Y,z)=>{const a=Math.abs(Y);
   for(const wx of d.wh){const dx=(X-wx)*TZ,zz=z-wr;if(a<=W/2-.01&&a>W/2-.3&&z<top(X)-1.2&&dx*dx+zz*zz<=wr*wr)return 2}
@@ -220,7 +221,7 @@ function carSpr(bt,col,rear,deco){const key=bt+col+(rear?1:0)+(deco?JSON.stringi
   return 0};
  const c=mkc(w,h),g=c.getContext('2d'),im=g.createImageData(w,h),px=im.data,dep=new Float32Array(w*h).fill(-9),matA=new Uint8Array(w*h);
  const wht=hx(col).every(v=>v>215),ton=wht?[mix(col,'#4a4a78',.52),mix(col,'#6a6c98',.34),mix(col,'#a8acc8',.25),col,'#ffffff']:[mix(col,'#170f38',.58),mix(col,'#1e1444',.34),mix(col,'#241a50',.1),mix(col,'#fff4c0',.16),mix(col,'#ffffff',.5)];
- const T=ton.map(hx),DK=hx(mix(col,'#170f30',.68));
+ const fc=hx(col).reduce((p,v)=>p+v,0)<230?'#e6dabc':wht?'#3a4468':mix(col,'#1a1430',.62),FN=[mix(fc,'#100a20',.45),mix(fc,'#100a20',.2),fc,mix(fc,'#ffffff',.28)].map(hx);const T=ton.map(hx),DK=hx(mix(col,'#170f30',.68));
  const GL=['#1f3350','#2f5478','#4a84ac','#86c4e2','#dcf6ff'].map(hx),H=s=>hx(s);
  const pc=D.pc?hx(D.pc):null;
  for(let v=0;v<h;v++)for(let u=0;u<w;u++){const a=(u+.5-ox)/HW,b=(v+.5-oy)/HH;let x0=(a+b)/2,y0=(b-a)/2,m=0,t;
@@ -239,7 +240,7 @@ function carSpr(bt,col,rear,deco){const key=bt+col+(rear?1:0)+(deco?JSON.stringi
    if(nz>.55&&nz<.86&&ny>.2)k=4;
    C=k%1?T[k|0].map((c,n)=>(c+T[Math.min(4,(k|0)+1)][n])/2):T[k];const zt=top(X),side=ny>.6,end=Math.abs(nx)>.55&&nz<.6;
    const inWS=X>d.ws[0]&&X<d.ws[1],inRW=X>d.rw[0]-.01&&X<d.rw[1];
-   const hw2=W/2-Math.max(0,(z-belt))*TP;
+   const hw2=W/2-(d.fen||0)-Math.max(0,(z-belt))*TP;const fl=d.fen&&Math.hypot((X-L+.3)*TZ,(A-W/2+.3)*TZ,z-d.lz-dz)<3.3,fw=d.fen&&!fl&&A>W/2-d.fen+.012&&z<belt;
    if(D.stripe&&A>.06&&A<.24&&!side)C=H(D.stripe);
    if(d.band&&z>belt-5&&z<belt-2.8&&X<L-.45)C=H(D.stripe||'#e8823a');
    if(pc&&side&&z>cl+3&&z<belt-1){const q=D.pat;let on=0;
@@ -258,12 +259,17 @@ function carSpr(bt,col,rear,deco){const key=bt+col+(rear?1:0)+(deco?JSON.stringi
    if(d.sky&&X>d.sky[0]&&X<d.sky[1]&&nz>.6&&z>belt+4&&A<hw2-.13){mat=10;C=(X*2.2+Y*1.4+3)%1<.22?GL[3]:GL[1]}
    else if(z>belt+.5&&side&&X>d.win[0]&&X<d.win[1]&&z<zt-2.1&&z<GT&&!d.pil.some(p=>Math.abs(X-p)<(d.gt?.052:.035))&&!(d.pan&&d.pan.some(p=>X>p[0]&&X<p[1]))){mat=10;const s=((X*TZ*.8+(z-belt))/11)%1;C=d.priv&&X<d.priv?(s<.12?GL[2]:z>belt+6?GL[0]:GL[1]):s<.2?GL[4]:z>belt+5?GL[2]:GL[3]}
    else if(inWS&&nx*(rear?-1:1)>.15&&z>belt-.6&&A<hw2-(d.gt?.1:.07)&&z<zt+.5&&z<GT+1.4){mat=10;const s=(Y*.9+X*.5+3)%1;C=s<.18?GL[4]:s<.3?GL[3]:GL[2];if(d.cabin)C=s<.3?GL[4]:GL[3]}
-   else if(inRW&&nx*(rear?-1:1)<-.1&&z>belt&&z<GT&&A<hw2-(d.gt?.13:.08)){mat=10;C=(Y+X+3)%1<.2?GL[3]:GL[1]}
+   else if(inRW&&nx*(rear?-1:1)<-.1&&z>belt&&z<GT&&A<hw2-(d.gt?.13:.08)){mat=10;C=d.priv?(z>belt+6?GL[0]:GL[1]):z>belt+5?GL[2]:GL[3]}
+   else if(fl){C=nx*(rear?-1:1)>.35?H('#fffbe2'):nz>.5?H('#f2f4f8'):H('#aab2c4');mat=11}
+   else if(fw){if(X<.12&&nx*(rear?-1:1)<-.3&&z>cl+3&&z<cl+6){C=H('#f0362a');mat=11}else if(z<cl+1.6&&X>d.wh[0]+.3&&X<d.wh[1]-.3)C=nz>.5?H('#c9cedb'):FN[0];else C=FN[Math.min(3,Math.round(k))];if(mat!==11)mat=13}
+   else if(d.fen&&X>L-.3&&end&&A<.2&&z>cl+3.4&&z<belt-.4){C=((A*TZ+.5)|0)%2?H('#3a4058'):H('#eef2f8');mat=12}
+   else if(d.fen&&(X>L-.1||X<.07)&&z>cl+.4&&z<cl+2.2&&A>.17){C=H('#e6eaf2');mat=12}
    else if(d.cabin&&X>d.cabin[0]&&X<d.cabin[1]&&A<W/2-.1){C=X-d.cabin[0]<.34&&z>11?H('#c98a4a'):H('#3a2630');if(nz<.5&&z>10)C=H('#8a5428')}
    else if(d.bed&&X>d.bed[0]&&X<d.bed[1]&&A<W/2-.08)C=((X*12|0)%3)?H('#6b7080'):H('#565b6c');
    else if(X>L-.2&&end||X>L-.1){
      const fz=d.lz+dz,oq=d.ov?Math.hypot((A-W/2+.25)*TZ/2.3,(z-fz)/3.1):9;if(oq<1){C=oq<.62?H('#fffbe2'):H('#3a4460');mat=11}
      else if(d.ov&&z>cl+3.6){if(A<W/2-.46&&Math.abs(z-fz+1.2-A*A*9)<.55){C=DK;mat=12}}
+     else if(d.fen&&!(A<.17&&z<cl+3.6&&z>cl+.6)){if(z<cl+1.8)C=DK}
      else if(d.chrome&&Math.hypot((A-W/2+.27)*TZ,z-fz)<2.9){C=Math.hypot((A-W/2+.27)*TZ,z-fz)<2?H('#fffbe2'):H('#d4dae6');mat=11}
      else if(!d.chrome&&A>W/2-.42&&z>fz-1.6&&z<fz+1.3){C=A>W/2-.3?H('#fffbd8'):H('#cfe8f4');mat=11}
      else if(A<.17&&z<cl+3.6&&z>cl+.6){C=PLT;mat=12}
@@ -611,7 +617,7 @@ const BT={
  open:{n:'オープンカー',k:0,p:150,pc:196,kg:1060,rp:185,w:'走16燃10乗10静7安10丈9デ19使7',nm:['そよかぜ','ミサキ','アオゾラ']},
  classic:{n:'クラシック',k:0,p:170,pc:216,kg:1160,rp:205,w:'走10燃8乗13静12安9丈11デ22使8',nm:['ロンド','シネマ','セピア']},
  sports:{n:'スポーツカー',k:0,p:180,pc:260,kg:1240,rp:230,w:'走22燃7乗8静7安11丈11デ18使6',nm:['ハヤテ','ツバメ','フブキ']},
- limo:{n:'高級セダン',k:0,p:300,pc:420,kg:1620,rp:330,w:'走13燃7乗18静19安15丈12デ16使12',nm:['リュクス','グランデ','カグヤ']}};
+ limo:{n:'リムジン',k:0,p:300,pc:420,kg:1620,rp:330,w:'走13燃7乗18静19安15丈12デ16使12',nm:['リュクス','グランデ','カグヤ']}};
 for(const k in BT){const a=pa(BT[k].w).map(v=>v/10);BT[k].w=[a[0],a[1],(a[2]+a[3]+a[7])/3,(a[4]+a[5])/2,a[6]]}
 const BK=Object.keys(BT),CM=['×','△','○','◎'];
 // 部品と車体の相性：l は ×△○◎、m は開発ポイントの倍率
