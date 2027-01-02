@@ -816,6 +816,11 @@ const luck=(p,n)=>{if(p.sd==null)p.sd=Math.random();const v=Math.sin(p.sd*9173+p
 const partMen=c=>S.staff.filter(s=>JC[s.job]===c);
 // 部品を作る前の状態をおぼえておき、次の部品を作るまでは戻せるようにする
 function makeKeep(c,s,P,fee){const p=S.proj,k=JK.find(k=>JC[k]===c),{bk,...q}=p,b={c,fee:fee||0,id:P.id,book:S.book[P.id]?{...S.book[P.id]}:null,by:s.id,en:s.en,sk:s[k]};luck(p,0);b.p=JSON.stringify({...q,sd:p.sd});const r=makePart(c,s,P);b.rp=r.rp;if(s.id>0){b.en-=s.en;b.sk=s[k]-b.sk}S.proj.bk=b;return r}
+// 更新前に作った部品（記録なし）：担当・部品・進み具合から、作る前の状態を計算して用意する
+function oldKeep(){const p=S.proj;if(!p||p.job||p.bk||p.sd!=null||!p.ev||p.tok||p.tst.length)return;const n=p.ev-1,c=EVT[n][0],q=p.pt[c];if(!q)return;const d=p.d,w=tgW(d),inh=p.inh||[0,0,0,0,0],
+ est=k=>{const u=p.pt[k],P=PT[u.id],s=S.staff.find(x=>x.id===u.by)||proOf(k),sum=P.a.reduce((a,b)=>a+b,0)||1,tot=ptSk(s,k)*labMul(k)*(1+(partMul()-1)*.5)*(2.2+S.staff.length*.78)*1.05*(1+.1*P.t)*PLANS[d.plan].pm;return P.a.map((a,i)=>tot*(a/sum*.7+w[i]*.3))},
+ A=EVT.slice(0,p.ev).filter(e=>p.pt[e[0]]).map(e=>est(e[0])),f=Math.min(1,EVT[n][1]/Math.max(.01,p.prog)),pts=p.pts.map((v,i)=>{const all=A.reduce((a,x)=>a+x[i],0),last=A[A.length-1][i],em=Math.max(0,v-inh[i]-all);return Math.round(Math.max(inh[i],Math.min(v,inh[i]+em*f+(all-last))))}),pt={...p.pt};delete pt[c];
+ const P=PT[q.id],b=S.book[q.id],s=S.staff.find(x=>x.id===q.by);p.sd=Math.random();p.bk={c,id:q.id,fee:q.by<0?proC(d):0,by:q.by,en:s?26:0,sk:0,rp:3+P.t*3+q.g*2+(b&&b.n>1?0:6),book:b&&b.n>1?{g:b.g,n:b.n-1}:null,p:JSON.stringify({...p,bk:undefined,pts,pt,ev:n,prog:EVT[n][1],wait:1,bug:Math.max(0,p.bug-[4,2,1,0,0,0,0,0,0][q.g])})}}
 const canRedo=()=>{const p=S.proj;return!!(p&&!p.job&&p.bk&&!p.tok&&!p.tst.length)};
 function redoPart(){if(!canRedo())return;const b=S.proj.bk,s=S.staff.find(x=>x.id===b.by),k=JK.find(k=>JC[k]===b.c);if(b.fee)pay(-b.fee,'dev');S.rp=Math.max(0,S.rp-b.rp);if(b.book)S.book[b.id]=b.book;else delete S.book[b.id];if(s){s.en=Math.min(s.enx,s.en+b.en);s[k]-=b.sk}S.proj=JSON.parse(b.p);S.proj.wait=1;R.evq=[];closeAll();hk='';save();partModal()}
 function makePart(c,s,P){const p=S.proj,d=p.d;P=P||defP(c,d.b);const O=oddsOf(s,c,P),z=luck(p,1),hit=z<O.up,g=O.g+(hit?1:z>1-O.dn?-1:0),q=g+(g===O.g?cl((O.v-gLV[g])/(gLV[g+1]-gLV[g]),.1,.9):g>O.g?.15:.85),x=q,v=vOf(s,c,P)*(1+.14*(g-O.g))*(.92+.16*luck(p,2)),lb=luck(p,3);
@@ -898,7 +903,7 @@ let live=false;
 function save(){if(!S||!live)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function readSave(){try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.v===2?s:null}catch(e){return null}}
 function oldName(){try{const s=JSON.parse(localStorage.getItem(OLDK));return s&&s.name}catch(e){return''}}
-function resume(s){newRT();S=s;const up=!(S.pv>=6);if(up)to6();if(!S.mcq)to7();const u8=S.pv===6;if(u8)to8();if(S.pv<9)to9();if(S.pv<10)to10();if(S.pv<11)to11();if(S.pv<12)to12();layout();R.evq=[];addRT();const p=S.proj;if(p&&p.wait)waitQ(p);if(up)R.evq.push(()=>talk(NAV,`開発のしくみが新しくなりました！<br>これからは全員で1台の車を作り、<b>動力・車体・足まわり・電子機器・安全機能</b>はその車の開発中に作ります。${S.back?'<br>途中だった開発は中止になり、お金をお返ししました。':''}`,'お知らせ'))}
+function resume(s){newRT();S=s;const up=!(S.pv>=6);if(up)to6();if(!S.mcq)to7();const u8=S.pv===6;if(u8)to8();if(S.pv<9)to9();if(S.pv<10)to10();if(S.pv<11)to11();if(S.pv<12)to12();oldKeep();layout();R.evq=[];addRT();const p=S.proj;if(p&&p.wait)waitQ(p);if(up)R.evq.push(()=>talk(NAV,`開発のしくみが新しくなりました！<br>これからは全員で1台の車を作り、<b>動力・車体・足まわり・電子機器・安全機能</b>はその車の開発中に作ります。${S.back?'<br>途中だった開発は中止になり、お金をお返ししました。':''}`,'お知らせ'))}
 function goDesk(r,o){r.path=bfs(r.x,r.y,(x,y)=>o.f?(x===o.i&&(y===o.j-1||y===o.j+2))||(x===o.i-1&&y>=o.j&&y<o.j+2):(y===o.j&&(x===o.i-1||x===o.i+2))||(y===o.j-1&&x>=o.i&&x<o.i+2))||[];r.path.push(seatXY(o));r.look=null}
 
 /* ===== 部品の数値：出来が良いほど、性能は高く、軽く、安く、こわれにくい ===== */
