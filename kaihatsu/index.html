@@ -940,7 +940,7 @@ function to8(){S.pv=8;for(const k in S.book){S.book[k].g+=2;if(PT[k].t)S.unl['p:
 const RP={'最高出力':'pow','燃費':'pow','電費':'pow','水素の燃費':'pow','曲がる力':'chs','止まる距離':'chs','車内の音':'bod','見ばえ':'bod','車体の強さ':'bod','操作の反応':'ele','衝撃の吸収':'saf','危険に気づく速さ':'saf'};
 const evTag=m=>{const e=evM(m);return e?tg(e===1?'EV':'水素','g'):''};
 // 発売済みの電気・水素の車も、新しい単位の表示に直す（点数はそのまま）
-function to10(){S.pv=10;let n=0;for(const m of S.cars)if(evM(m)&&m.rows){const y=Math.max(0,(m.y-1)+(m.m-4)/12),q=carSpec(m.pt,m.b,y);m.rows=packRows(q.rows);m.ps=q.ps;m.km=q.km;m.hv=carSpec(m.pt,m.b,0).n.map(v=>+v.toFixed(3));n++}
+function to10(){S.pv=10;let n=0;for(const m of S.cars)if(evM(m)&&(m.rows||m.kg)){const y=Math.max(0,(m.y-1)+(m.m-4)/12),q=carSpec(m.pt,m.b,y);m.rows=packRows(q.rows);m.ps=q.ps;m.km=q.km;m.hv=carSpec(m.pt,m.b,0).n.map(v=>+v.toFixed(3));n++}
  if(n||S.y>=6)R.evq.push(()=>talk(NAV,'電気自動車の燃費を、本物と同じ<b>km/kWh</b>で表すようにしました。<br>買う人はまだ少ないので、売れる台数もひかえめになります。そのかわり、同じ車体のエンジン車とはお客さんを取り合いません。','お知らせ'))}
 /* ===== 電気・水素の車の人気：実際と同じで、まだ少ない ===== */
 const evM=m=>m.pt&&m.pt.pow?evOf(m.pt.pow.id):0;
