@@ -290,4 +290,9 @@ const ICO={
  talk:["..kkkkkk..",".kwwwwwwk.","kwwwwwwwwk","kwvwvvwvwk","kwwwwwwwwk","kwvvvwvwwk",".kwwwwwwk.","..kwwkkk..","..kwk.....","..kk......"]};
 const icC={};function icon(n){if(icC[n])return icC[n];const c=mkc(10,10),g=c.getContext('2d');ICO[n].forEach((r,y)=>[...r].forEach((ch,x)=>{const q=ICP[ch]||(ch==='O'?'#d06a20':0);if(q){g.fillStyle=q;g.fillRect(x,y,1,1)}}));return icC[n]=c}
 const urlC={};const url=(k,c)=>urlC[k]||(urlC[k]=c.toDataURL());
-const ic=(n,s=20)=>`<img class="px" src="${url('i'+n,icon(n))}" width="${s}" height="${s}" alt="">`;
+// 絵は画面の点に対していつも整数倍で出す（にじみ・つぶれを防ぐ）
+const DPR=Math.max(1,window.devicePixelRatio||1),snap=(n,s)=>n*Math.max(1,Math.round(s*DPR/n))/DPR;
+const trim_=c=>{const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data;let a=w,b=h,e=0,f=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]){if(x<a)a=x;if(x>e)e=x;if(y<b)b=y;if(y>f)f=y}const o=mkc(e-a+1,f-b+1);o.getContext('2d').drawImage(c,-a,-b);return o};
+for(const[k,v]of[['--u',1.34],['--u1',.84],['--u2',2]])document.documentElement.style.setProperty(k,Math.max(1,Math.floor(v*DPR))/DPR+'px');
+const imgC={},imgU=(k,f)=>{if(!imgC[k]){const c=trim_(f());imgC[k]=[c.toDataURL(),c.width,c.height]}const[s,w,h]=imgC[k];return`<img src="${s}" style="--w:${w};--h:${h}" alt="">`};
+const ic=(n,s=20)=>`<img class="px" src="${url('i'+n,icon(n))}" width="${snap(10,s)}" height="${snap(10,s)}" alt="">`;

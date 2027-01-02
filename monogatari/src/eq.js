@@ -13,6 +13,7 @@ const EFF={
  keep:['保管できる台数',(k,l)=>DEFS[k].keep*lvF(l),v=>'+'+n1(v)+'台',()=>`上限 ${capS()}台（いま${stock()}台）`],
  fix:['整備の速さ',(k,l)=>DEFS[k].fix*lvF(l),v=>'+'+p1(v),()=>p1(fixMul())],
  dev:['カスタムのポイント',(k,l)=>DEFS[k].dev*lvF(l),v=>'+'+p1(v),()=>p1(devMul())],
+ hl:['展示台のファン（毎月）',(k,l)=>lvF(l)*100,v=>Math.round(v)+'%',()=>'+'+Math.round(hallAll())+'人'],
  pull:['来店客',(k,l)=>DEFS[k].pull*lvF(l),v=>'+'+p1(v),()=>`+${p1(pullEq()+spotSum('pull'))}`],
  sell:['商談の売れやすさ',(k,l)=>DEFS[k].sell*lvF(l),v=>'+'+n1(v),()=>'+'+n1(sellAll())],
  safe:['クレーム率',(k,l)=>DEFS[k].safe*lvF(l),v=>'-'+p1(v),()=>'-'+p1(safeAll())],
